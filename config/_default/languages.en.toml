@@ -1,0 +1,25 @@
+disabled = false
+locale = "en"
+label = "English"
+weight = 1
+title = "Melinn | Game Designer"
+
+[params]
+  displayName = "EN"
+  isoCode = "en"
+  rtl = false
+  dateFormat = "January 2006"
+  description = "Melinn: Level, Gameplay & Systems Designer based in Montreal, QC. Award-winning jam games, case studies and design breakdowns."
+  copyright = "© 2026 Melinn"
+
+[params.author]
+  name = "Melinn"
+  image = "img/avatar.png"
+  headline = "Level, Gameplay & Systems Designer · Montreal, QC"
+  bio = "I design encounters, systems and levels that make players think. Ex-Blackbird Interactive, VFS Game Design graduate, five-time award winner. Open to internships."
+  links = [
+    { email = "mailto:chailomsupitcha@gmail.com" },
+    { linkedin = "https://www.linkedin.com/in/melinn/" },
+    { itch-io = "https://florasprig.itch.io/" },
+    { youtube = "https://www.youtube.com/@MIGHTYMELINN" },
+  ]

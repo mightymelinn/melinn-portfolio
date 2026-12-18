@@ -1,0 +1,29 @@
+[[main]]
+  name = "Projects"
+  pageRef = "projects"
+  weight = 10
+
+[[main]]
+  name = "Experience"
+  pageRef = "experience"
+  weight = 20
+
+[[main]]
+  name = "About"
+  pageRef = "about"
+  weight = 30
+
+[[footer]]
+  name = "Projects"
+  pageRef = "projects"
+  weight = 10
+
+[[footer]]
+  name = "Experience"
+  pageRef = "experience"
+  weight = 20
+
+[[footer]]
+  name = "About"
+  pageRef = "about"
+  weight = 30
