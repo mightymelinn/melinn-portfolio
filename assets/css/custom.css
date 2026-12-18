@@ -141,6 +141,10 @@ header nav a {
 }
 
 /* ---------- 3. shared pieces: labels, buttons, cards, chips, icons ---------- */
+/* clicked picture (zoom): keep the real shape instead of stretching it into the box */
+.medium-zoom-image--opened {
+  object-fit: contain;
+}
 .mg-sr {
   position: absolute;
   width: 1px;
@@ -468,7 +472,6 @@ header nav a {
   .mg-path li,
   .mg-code li,
   .mg-tree > div,
-  .mg-side__list li,
   .mg-bcard,
   .mg-job,
   .mg-video {
@@ -480,7 +483,6 @@ header nav a {
   .mg-path li:hover,
   .mg-code li:hover,
   .mg-tree > div:hover,
-  .mg-side__list li:hover,
   .mg-bcard:hover,
   .mg-job:hover {
     transform: translateY(-4px);
@@ -500,12 +502,14 @@ header nav a {
     transform: translateX(4px);
   }
   .mg-portrait img,
+  .mg-sheet__avatar,
   .mg-bd__media {
     transition:
       transform 0.3s var(--mg-ease),
       box-shadow 0.3s var(--mg-ease);
   }
   .mg-portrait:hover img,
+  .mg-sheet__avatar:hover,
   .mg-bd__media:hover {
     transform: translateY(-5px);
     box-shadow: var(--mg-glow);
@@ -1277,30 +1281,12 @@ header nav a {
     grid-template-columns: 1.1fr 1fr;
   }
 }
-.mg-side__list {
-  list-style: none;
-  padding: 0;
-  margin: 0;
-  display: grid;
-  gap: 0.75rem;
-}
-.mg-side__list li {
-  padding: 0.95rem 1.1rem;
-}
-.mg-side__list h3 {
-  font-size: 1rem;
-  font-weight: 800;
-  margin: 0;
-}
-.mg-side__org {
-  color: var(--mg-muted);
-  font-size: 0.88rem;
-  margin: 0.1rem 0 0.35rem;
-}
-.mg-side__list p {
-  margin: 0;
-  font-size: 0.93rem;
-  line-height: 1.55;
+/* videos stay in view while the community list scrolls */
+@media (min-width: 900px) {
+  .mg-videos {
+    position: sticky;
+    top: 6rem;
+  }
 }
 .mg-video {
   padding: 1rem;
@@ -1323,26 +1309,12 @@ header nav a {
   margin: 0.75rem 0 0;
   font-size: 0.93rem;
 }
-.mg-gallery {
+.mg-videos {
   display: grid;
   gap: 0.75rem;
-  grid-template-columns: 1fr 1fr;
-  margin-top: 0.75rem;
 }
-.mg-gallery figure {
-  margin: 0;
-}
-.mg-gallery img {
-  width: 100%;
-  aspect-ratio: 4 / 3;
-  object-fit: cover;
-  border-radius: var(--mg-radius-sm);
-  margin: 0;
-}
-.mg-gallery figcaption {
-  font-size: 0.8rem;
-  color: var(--mg-muted);
-  margin-top: 0.3rem;
+.mg-videos__more {
+  margin: 0.25rem 0 0;
 }
 
 /* ---------- 7. breakdown page ---------- */
@@ -2062,14 +2034,42 @@ header nav a {
   background: var(--mg-accent-fill);
   padding: 0.2rem 0.6rem;
   border-radius: 999px;
-  white-space: nowrap;
+  /* stays on one line unless the card is too narrow (phones with big text) */
+  max-width: 100%;
 }
 .mg-job ul.mg-job__points {
   list-style: disc;
-  margin: 0 0 0.85rem;
+  margin: 0.5rem 0 0.85rem;
   padding-left: 1.1rem;
   line-height: 1.6;
   font-size: 0.95rem;
+}
+/* no extra space under the last line of a card */
+.mg-job > :last-child {
+  margin-bottom: 0;
+}
+/* short line about the organisation */
+.mg-job__about {
+  margin: 0.35rem 0 0.5rem;
+  font-size: 0.88rem;
+  line-height: 1.5;
+  color: var(--mg-muted);
+}
+/* small heading above the events chips */
+.mg-job__label {
+  margin: 0 0 0.35rem;
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--mg-accent);
+}
+.mg-job__more {
+  margin: 0.85rem 0 0;
+}
+/* space above the education heading */
+.mg-xp__subhead {
+  margin-top: 2.5rem;
 }
 .mg-xp__side {
   display: grid;

@@ -8,7 +8,7 @@
   {{/* intro: photo, title, quick facts, buttons */}}
   <section class="mg-about__intro mg-panel" aria-labelledby="mg-about-title">
     {{ with .Resources.GetMatch "melinn.jpg" }}
-      <figure class="mg-portrait"><img class="nozoom" src="{{ .RelPermalink }}" alt="Photo of Melinn" width="{{ .Width }}" height="{{ .Height }}"></figure>
+      <figure class="mg-portrait"><img src="{{ .RelPermalink }}" alt="Photo of Melinn" width="{{ .Width }}" height="{{ .Height }}"></figure>
     {{ end }}
     <div>
       <p class="mg-label">About · Character lore</p>
@@ -80,26 +80,23 @@
       <h2 id="mg-side-title">Community &amp; content</h2>
     </header>
     <div class="mg-side">
-      <div>
-        <ul class="mg-side__list">
-          {{ range $i, $q := $a.sideQuests }}
-            <li class="mg-card mg-reveal" style="--i: {{ $i }}">
-              <h3>{{ $q.title }}</h3>
-              <p class="mg-side__org"><a class="mg-link mg-link--quiet" href="{{ $q.url }}" target="_blank" rel="noopener">{{ $q.org }} <span class="mg-arrow" aria-hidden="true">{{ $ext }}</span></a></p>
-              <p>{{ $q.text }}</p>
-            </li>
-          {{ end }}
-        </ul>
-        <div class="mg-gallery">
-          {{ with $.Resources.GetMatch "women-in-games.jpg" }}<figure><img class="nozoom" src="{{ .RelPermalink }}" alt="Melinn at a Women in Games event" loading="lazy"><figcaption>Representing Women in Games</figcaption></figure>{{ end }}
-          {{ with $.Resources.GetMatch "design-books.jpg" }}<figure><img class="nozoom" src="{{ .RelPermalink }}" alt="A level design book on an e-reader" loading="lazy"><figcaption>Always reading about design</figcaption></figure>{{ end }}
-        </div>
-      </div>
-      <div class="mg-video mg-card">
-        <div class="mg-video__frame">
-          <iframe src="https://www.youtube-nocookie.com/embed/{{ $a.youtube.id }}" title="Melinn on YouTube" loading="lazy" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
-        </div>
-        <p>{{ $a.youtube.text }} <a class="mg-link" href="{{ $a.youtube.channel }}" target="_blank" rel="noopener">Subscribe on YouTube <span class="mg-arrow" aria-hidden="true">{{ $ext }}</span></a></p>
+      {{/* community roles (data/about.yaml: sideQuests) */}}
+      <ol class="mg-timeline">
+        {{ range $i, $q := $a.sideQuests }}
+          <li class="mg-reveal" style="--i: {{ $i }}">{{ partial "job-card.html" $q }}</li>
+        {{ end }}
+      </ol>
+      {{/* youtube videos (data/about.yaml: youtube) */}}
+      <div class="mg-videos">
+        {{ range $a.youtube.videos }}
+          <div class="mg-video mg-card">
+            <div class="mg-video__frame">
+              <iframe src="https://www.youtube-nocookie.com/embed/{{ .id }}" title="{{ .title }}" loading="lazy" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+            </div>
+            <p>{{ .text }}</p>
+          </div>
+        {{ end }}
+        <p class="mg-videos__more"><a class="mg-link" href="{{ $a.youtube.channel }}" target="_blank" rel="noopener">Subscribe on YouTube <span class="mg-arrow" aria-hidden="true">{{ $ext }}</span></a></p>
       </div>
     </div>
   </section>

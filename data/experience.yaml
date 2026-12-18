@@ -1,5 +1,15 @@
 # industry jobs, newest first
 # homepage shows role, org, when, summary, meta, via. experience page also shows points and tags
+- role: "Translator"
+  org: "Lionbridge Games"
+  via: "Freelance, remote"
+  when: "Sep 2026 – Present"
+  summary: "Translate and transcribe Thai-to-English player materials for major esports tournaments, and check manual and AI-assisted translations for quality."
+  points:
+    - "Translate and transcribe Thai-to-English player materials for major esports tournaments"
+    - "Run quality checks on manual and AI-assisted translations to deliver polished localized subtitles for promotional materials"
+  meta: "Localization · Esports"
+  tags: ["Localization", "Esports", "Thai to English", "QA"]
 - role: "Playtester"
   org: "Battlefield 6"
   via: "Contracted through TekSystems"

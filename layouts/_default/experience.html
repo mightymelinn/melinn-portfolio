@@ -1,5 +1,5 @@
 {{ define "main" }}
-{{/* experience page. text lives in data/experience.yaml, education.yaml, awards.yaml */}}
+{{/* experience page. text lives in data/experience.yaml (jobs), education.yaml (schools, courses), awards.yaml (trophy hall) */}}
 {{ $p := hugo.Data.profile }}
 {{ $ext := `&#8599;&#xFE0E;` | safeHTML }}
 <div class="mg-page mg-xp">
@@ -8,7 +8,7 @@
     <header class="mg-pagehead">
       <p class="mg-label">Quest log</p>
       <h1>{{ .Title }}</h1>
-      <p>Studio experience, training and awards. {{ $p.status }} in {{ $p.location }}.</p>
+      <p>Studio experience, education and awards. {{ $p.status }} in {{ $p.location }}.</p>
       <div class="mg-actions">
         <a class="mg-btn mg-btn--primary" href="mailto:{{ $p.email }}"><span aria-hidden="true">{{ partial "icon.html" "envelope" }}</span> Email me</a>
         <a class="mg-btn" href="{{ $p.linkedin }}" target="_blank" rel="noopener">LinkedIn <span class="mg-arrow" aria-hidden="true">{{ $ext }}</span></a>
@@ -16,36 +16,38 @@
     </header>
 
     <div class="mg-xp__grid">
-      {{/* industry jobs */}}
+      {{/* industry jobs and education */}}
       <section aria-labelledby="mg-xp-industry">
         <header class="mg-section__head"><h2 id="mg-xp-industry">Industry experience</h2></header>
         <ol class="mg-timeline">
           {{ range $i, $j := hugo.Data.experience }}
             <li class="mg-reveal" style="--i: {{ $i }}">
-              <article class="mg-card mg-job">
-                <div class="mg-job__top">
-                  <h3>{{ $j.role }}</h3>
-                  <span class="mg-job__when">{{ $j.when }}</span>
-                </div>
-                <p class="mg-job__org">{{ $j.org }}{{ with $j.orgDetail }} · {{ . }}{{ end }}{{ with $j.via }} · {{ . }}{{ end }}</p>
-                {{ with $j.points }}<ul class="mg-job__points">{{ range . }}<li>{{ . }}</li>{{ end }}</ul>{{ end }}
-                {{ with $j.tags }}<ul class="mg-chips" aria-label="Details">{{ range . }}<li class="mg-chip">{{ . }}</li>{{ end }}</ul>{{ end }}
-              </article>
+              {{ partial "job-card.html" $j }}
+            </li>
+          {{ end }}
+        </ol>
+
+        {{/* education (data/education.yaml: schools) */}}
+        <header class="mg-section__head mg-xp__subhead"><h2 id="mg-xp-education">Education</h2></header>
+        <ol class="mg-timeline" aria-labelledby="mg-xp-education">
+          {{ range $i, $s := hugo.Data.education.schools }}
+            <li class="mg-reveal" style="--i: {{ $i }}">
+              {{ partial "job-card.html" $s }}
             </li>
           {{ end }}
         </ol>
       </section>
 
       <div class="mg-xp__side">
-        {{/* training */}}
-        <section class="mg-card mg-xp__box" aria-labelledby="mg-xp-edu">
-          <h2 id="mg-xp-edu" class="mg-label">Training</h2>
+        {{/* courses (data/education.yaml: courses) */}}
+        <section class="mg-card mg-xp__box" aria-labelledby="mg-xp-courses">
+          <h2 id="mg-xp-courses" class="mg-label">Courses</h2>
           <ul class="mg-edu">
-            {{ range hugo.Data.education }}
+            {{ range hugo.Data.education.courses }}
               <li>
                 <span class="mg-shield" aria-hidden="true">{{ partial "line-icon.html" .icon }}</span>
                 <span><strong>{{ .title }}</strong>
-                  {{ if .url }}<a class="mg-link mg-link--quiet" href="{{ .url }}" target="_blank" rel="noopener">{{ .school }}{{ with .note }} ({{ . }}){{ end }}</a>{{ else }}<span>{{ .school }}</span>{{ end }}
+                  {{ if .url }}<a class="mg-link mg-link--quiet" href="{{ .url }}" target="_blank" rel="noopener">{{ .school }}</a>{{ else }}<span>{{ .school }}</span>{{ end }}
                 </span>
               </li>
             {{ end }}

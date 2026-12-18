@@ -4,17 +4,17 @@ title: "The knight behind the games"
 lead: "I'm Melinn, a level, gameplay and systems designer in Montreal. I design games that create connection, and I help other designers grow."
 # quick facts under the intro
 facts:
-  - { k: "20+", v: "games made" }
+  - { k: "25+", v: "games made" }
   - { k: "5", v: "awards" }
   - { k: "Since 17", v: "making games" }
-  - { k: "10K+", v: "reached on YouTube" }
+  - { k: "1.92K", v: "YouTube followers" }
 
 # origin story timeline
 path:
   - { lvl: "Level 1", title: "The first game", text: "I made my first game at 17 and never stopped. Since then I've worked on indie titles and lots of fast-paced game jams." }
-  - { lvl: "Level 2", title: "Training arc", text: "Diploma in Game Design at Vancouver Film School, a Foundation in Game Design at Freedman Design Institute, and Game Design Skills' mechanics course (ongoing)." }
-  - { lvl: "Level 3", title: "Into the industry", text: "Game Designer at Blackbird Interactive on a multiplayer VR project, then playtester on Battlefield 6." }
-  - { lvl: "Now", title: "Next quest", text: "Building I Against Me in Unreal Engine 5, and looking for a game design internship." }
+  - { lvl: "Level 2", title: "Training arc", text: "BFA in Computation Arts at Concordia University (since Sep 2026), Diploma in Game Design at Vancouver Film School, a Foundation in Game Design at Freedman Design Institute, and Game Design Skills' mechanics course." }
+  - { lvl: "Level 3", title: "Into the industry", text: "Game Designer at Blackbird Interactive on a multiplayer VR project, then playtester on Battlefield 6. Now a freelance Thai-to-English translator for esports at Lionbridge Games." }
+  - { lvl: "Now", title: "Next quest", text: "Building I Against Me in Unreal Engine 5, joining jams like Hack the North, Cosmic Jam and GAMERella, and looking for a game design internship." }
 
 # the knight's code. icon names: see layouts/partials/line-icon.html
 code:
@@ -28,14 +28,83 @@ skills:
   - { title: "Tools", items: ["Unreal Engine 5", "Unity", "C# (basic) & visual scripting", "ProBuilder", "Miro · Jira · Perforce", "Adobe Creative Suite"] }
   - { title: "Party skills", items: ["Cross-disciplinary collaboration", "Game design documents", "Leadership", "Creative problem-solving", "Picking up new tools fast", "Clear communication"] }
 
-# side quests (community links)
+# side quests (community), newest first. same card as jobs on the experience page
+# role, org and when are shown on top. url, about, points, events and link are optional
 sideQuests:
-  - { title: "Women in Games Ambassador", org: "Women in Games", url: "https://www.womeningames.org/", text: "Spoke publicly, reached 10K+ people on YouTube, and led inclusive local initiatives." }
-  - { title: "Volunteer Reviewer", org: "Amir Satvat's Games Community", url: "https://amirsatvat.com/", text: "Reviewed 25+ portfolios and LinkedIn profiles for people looking for jobs in games." }
-  - { title: "Marketing Collaborator", org: "Quiver Games Incubator", url: "https://www.quivergamesvancouver.com/", text: "Helped with content, the website and events for a nonprofit games community in Vancouver." }
+  - role: "Director of Social"
+    org: "Concordia Game Development"
+    url: "https://www.concordiagamedev.ca/"
+    when: "Aug 2026 – Present"
+    points:
+      - "Manage social media content for the Game Development Club"
+      - "Help build a collaborative and inclusive game dev community at Concordia"
 
-# youtube block
+  - role: "Game Design Mentor"
+    org: "Daydream Vancouver"
+    url: "https://daydream.bcydc.ca/"
+    when: "Sep 2025"
+    about: "One-day game jam for high school students · 120+ participants"
+    points:
+      - "Mentored 120+ high school students during a fast-paced game jam, guiding them on core game design principles and scope management"
+      - "Gave technical support to teams: fixed critical Unity bugs, resolved asset conflicts and made sure every project exported to itch.io"
+
+  - role: "Judge & Guest Speaker"
+    org: "ENTRY LVL JAM"
+    when: "Aug – Sep 2025"
+    about: "Month-long game jam · 11 teams"
+    points:
+      - "Evaluated 11 game submissions on core gameplay loops, UX and narrative against the judging criteria"
+      - "Gave each team in-depth, actionable feedback on mechanics, player engagement and presentation"
+      - "Invited as a guest speaker to share industry insights and my own path into games"
+    link: { label: "Watch my talk", url: "https://youtu.be/psgVeIA9VPc" }
+
+  - role: "CV / LinkedIn Reviewer"
+    org: "Always Supporting the Games Community"
+    url: "https://amirsatvat.com/"
+    when: "Jan 2025 – Present"
+    about: "A support network for games professionals: career development, jobs and networking"
+    points:
+      - "Reviewed 25+ portfolios and LinkedIn profiles to help members stand out"
+      - "Gave personalised feedback to improve each member's professional presence"
+      - "Helped improve members' job prospects through targeted profile changes"
+
+  - role: "Marketing Team"
+    org: "Quiver Games"
+    url: "https://www.quivergamesvancouver.com/"
+    when: "Jan 2025 – Apr 2026"
+    about: "Vancouver non-profit helping new talent and studios enter the North American games industry"
+    points:
+      - "Created LinkedIn content to grow the organisation's online engagement"
+      - "Designed web page layouts to improve the website's user experience"
+      - "Supported attendees on site at in-person events"
+      - "Started community activities on Discord, testing different formats and ideas"
+    events: ["Rank Up 2026", "The Guild Incubator 2025", "Games Link 2025", "Check Point 2025", "Check Point 2026", "Town One Game Jam 2026"]
+
+  - role: "Women in Games Ambassador"
+    org: "Women in Games"
+    url: "https://www.womeningames.org/highlights-from-the-women-in-games-ambassador-gathering/"
+    when: "Apr 2024 – Present"
+    about: "Advocating for gender diversity and inclusion in games"
+    points:
+      - "Raised awareness of human rights and refugee issues in games through two public speeches"
+      - "Started a YouTube channel about my journey into games; my first video passed 10K views"
+      - "Started local outreach and collaborated on projects with Women in Games"
+      - "Grew the ambassador program's reach through partnerships and networking"
+
+  - role: "Marketing Coordinator"
+    org: "BUS Game Devs"
+    when: "Jul 2023 – May 2026"
+    about: "Non-profit behind BC Game Jam and Global Game Jam Vancouver"
+    points:
+      - "Led marketing from pre-event promotion to live coverage and post-event engagement"
+      - "Managed partner relationships, coordinating media sharing and cross-promotion with venue hosts"
+      - "Ran community communications and event photography so attendees always had up-to-date information"
+      - "Gave hands-on support during crunch hours, helping developers upload and submit their final projects"
+    events: ["Global Game Jam 2024", "Global Game Jam 2025", "Global Game Jam 2026", "Vancouver Games Dev Series"]
+
+# youtube: channel link and videos (id = the part after youtu.be/ or watch?v=)
 youtube:
-  id: "H7BYVZ0o3gM"
   channel: "https://www.youtube.com/@MIGHTYMELINN"
-  text: "I share lessons from my career and my journey into games."
+  videos:
+    - { id: "nTlKwWeOzz0", title: "I became a refugee at 20. this is my life in Canada now", text: "My life as a refugee in Canada, and how it shaped who I am." }
+    - { id: "H7BYVZ0o3gM", title: "the fastest way to learn game dev isn't school!", text: "I share lessons from my career and my journey into games." }

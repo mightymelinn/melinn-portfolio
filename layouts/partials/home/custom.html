@@ -29,7 +29,7 @@
       <aside class="mg-sheet" aria-labelledby="mg-sheet-title">
         <p id="mg-sheet-title" class="mg-label">{{ $p.sheetTitle }}</p>
         <div class="mg-sheet__head">
-          {{ with $avatar }}<img class="mg-sheet__avatar nozoom" src="{{ .RelPermalink }}" width="88" height="88" alt="Cartoon avatar of Melinn">{{ end }}
+          {{ with $avatar }}<img class="mg-sheet__avatar" src="{{ .RelPermalink }}" width="88" height="88" alt="Cartoon avatar of Melinn">{{ end }}
           <dl class="mg-sheet__rows">
             <div><dt>Name</dt><dd class="mg-sheet__name">{{ $p.name }}</dd></div>
             <div><dt>Class</dt><dd>{{ $p.class }}</dd></div>

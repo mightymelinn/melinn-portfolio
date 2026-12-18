@@ -1,4 +1,30 @@
-# training on the experience page. icon: cap or book
-- { icon: "cap", title: "Diploma in Game Design", school: "Vancouver Film School", url: "https://vfs.edu/programs/game-design" }
-- { icon: "book", title: "Mastering Game Mechanics", school: "Game Design Skills", note: "ongoing", url: "https://gamedesignskills.com/courses/mechanics-bootcamp-scale-depth-alexander-brazie/" }
-- { icon: "book", title: "Foundation in Game Design", school: "Freedman Design Institute", url: "https://www.freedmandesign.institute/" }
+# education on the experience page
+# schools: newest first, same card as jobs. role = degree, org = school
+#   role and org are needed. url, when, about and points are optional
+#   points = achievements only (scholarships, awards, grades)
+schools:
+  - role: "BFA, Computation Arts"
+    org: "Concordia University"
+    url: "https://www.concordia.ca/academics/undergraduate/computation-arts.html"
+    when: "Sep 2026 – Present"
+
+  - role: "Diploma, Game Design"
+    org: "Vancouver Film School"
+    url: "https://vfs.edu/programs/game-design"
+    about: "Specialization: Level Design & Programming"
+    points:
+      - "Women in Game Design Scholarship: chosen by top Vancouver studios for full tuition, mentorship and a 6-month industry contract"
+      - "Excellence in Board Games Award: highest score for rulebook writing and playtesting"
+
+  - role: "Computer Games and E-sports (Bachelor's program, not completed)"
+    org: "Rangsit University"
+    url: "https://www.rsu.ac.th/"
+    about: "Studied in the program until I relocated to Canada"
+    points:
+      - "GPA 3.98, scholarship student"
+
+# courses: small list beside the jobs, newest first. icon: cap or book
+courses:
+  - { icon: "book", title: "Mastering Game Mechanics", school: "Game Design Skills", url: "https://gamedesignskills.com/courses/mechanics-bootcamp-scale-depth-alexander-brazie/" }
+  - { icon: "book", title: "Foundation in Game Design", school: "Freedman Design Institute", url: "https://www.freedmandesign.institute/" }
+  - { icon: "cap", title: "Certificate, Game and Interactive Media Design", school: "Gifted School, CAMT, Chiang Mai University", url: "https://www.camt.cmu.ac.th/" }
