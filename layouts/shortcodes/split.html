@@ -1,6 +1,16 @@
-{{/* picture beside text. src = file in the page folder, flip="true" puts the picture on the right */}}
-{{ $img := .Page.Resources.Get (.Get "src") }}
+{{/* picture beside text
+   use: {{< split src="picture.png" alt="what it shows" caption="optional" >}} markdown {{< /split >}}
+   src = file in the page folder, flip="true" puts the picture on the right */}}
+{{- $src := .Get "src" -}}
+{{- $img := .Page.Resources.Get $src -}}
+{{- if not $img }}{{ warnf "split: %q not found next to %s" $src .Page.File.Path }}{{ end -}}
+{{- if not (.Get "alt") }}{{ warnf "split: add alt text for %q in %s" $src .Page.File.Path }}{{ end -}}
 <div class="mg-block mg-split{{ if eq (.Get "flip") "true" }} mg-split--flip{{ end }}">
-  {{ with $img }}<figure><img src="{{ .RelPermalink }}" alt="{{ $.Get "alt" }}" loading="lazy" decoding="async">{{ with $.Get "caption" }}<figcaption>{{ . }}</figcaption>{{ end }}</figure>{{ end }}
+  {{- with $img }}
+  <figure>
+    <img src="{{ .RelPermalink }}" alt="{{ $.Get "alt" }}" width="{{ .Width }}" height="{{ .Height }}" loading="lazy" decoding="async">
+    {{- with $.Get "caption" }}<figcaption>{{ . }}</figcaption>{{ end }}
+  </figure>
+  {{- end }}
   <div>{{ .Inner | .Page.RenderString }}</div>
 </div>

@@ -1,10 +1,21 @@
-{{/* game facts on cards: role line + chips for genre, engine, team, duration. empty ones are hidden */}}
+{{/* game facts on cards: role line + chips for genre, engine, team, duration. empty ones are hidden
+   use: {{ partial "home/specs.html" (dict "role" "..." "genre" "..." "engine" "..." "team" "..." "time" "...") }} */}}
 {{- $chips := slice
   (dict "k" "Genre" "v" .genre)
   (dict "k" "Engine" "v" .engine)
   (dict "k" "Team" "v" .team)
   (dict "k" "Duration" "v" .time) -}}
 <dl class="mg-specs">
-  {{- with .role }}<div class="mg-spec mg-spec--role"><dt class="mg-sr">Role</dt><dd><svg class="mg-spec__icon" viewBox="0 0 24 24" aria-hidden="true">{{ partial "line-icon.html" "role" }}</svg>{{ . }}</dd></div>{{ end }}
-  {{- range $chips }}{{ if .v }}<div class="mg-spec" title="{{ .k }}"><dt class="mg-sr">{{ .k }}</dt><dd><svg class="mg-spec__icon" viewBox="0 0 24 24" aria-hidden="true">{{ partial "line-icon.html" .k }}</svg>{{ .v }}</dd></div>{{ end }}{{ end -}}
+  {{- with .role }}
+  <div class="mg-spec mg-spec--role">
+    <dt class="mg-sr">Role</dt>
+    <dd>{{ partial "line-icon.html" "role" }}{{ . }}</dd>
+  </div>
+  {{- end }}
+  {{- range $chips }}{{ if .v }}
+  <div class="mg-spec" title="{{ .k }}">
+    <dt class="mg-sr">{{ .k }}</dt>
+    <dd>{{ partial "line-icon.html" .k }}{{ .v }}</dd>
+  </div>
+  {{- end }}{{ end }}
 </dl>

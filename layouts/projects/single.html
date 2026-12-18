@@ -13,7 +13,7 @@
     {{/* title, pitch, tags, buttons, main picture (feature.* in the page folder) */}}
     <header class="mg-bd__head">
       <div>
-        {{ with .Params.award }}<p class="mg-banner"><svg class="mg-icon" viewBox="0 0 24 24" aria-hidden="true">{{ partial "line-icon.html" "medal" }}</svg>{{ . }}</p>{{ end }}
+        {{ with .Params.award }}<p class="mg-banner">{{ partial "line-icon.html" "medal" }}{{ . }}</p>{{ end }}
         <h1>{{ .Title }}</h1>
         <p class="mg-bd__pitch">{{ .Params.pitch | default .Summary | plainify }}</p>
         {{ with .Params.tags }}
@@ -34,7 +34,7 @@
       <dl class="mg-factgrid">
         {{ range $i, $f := . }}
           <div class="mg-fact mg-reveal" style="--i: {{ $i }}">
-            <dt><span class="mg-shield" aria-hidden="true"><svg class="mg-icon" viewBox="0 0 24 24">{{ partial "line-icon.html" $f.k }}</svg></span>{{ $f.k }}</dt>
+            <dt><span class="mg-shield" aria-hidden="true">{{ partial "line-icon.html" $f.k }}</span>{{ $f.k }}</dt>
             <dd>{{ $f.v }}</dd>
           </div>
         {{ end }}

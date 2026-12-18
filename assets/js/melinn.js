@@ -1,308 +1,471 @@
 /* melinn portfolio effects (the site still works without this file)
-   sections: 0 falling petals · 1 scroll bar · 2 search label · 3 typing role
-   4 reveal and count-up · 5 gif play · 6 game filters · 7 konami code · 8 contents highlight
-   every effect is skipped when the visitor turns on reduce motion */
+   sections: 1 falling petals · 2 scroll bar · 3 search label · 4 typing role
+   5 reveal and count-up · 6 gif play · 7 game filters · 8 konami code · 9 contents highlight
+   moving effects are skipped when the visitor turns on reduce motion */
 (function () {
   "use strict";
-  var root = document.documentElement;
-  root.classList.add("mg-js");
-  var reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  var home = document.querySelector(".mg-page");
 
-  /* 0. falling petals, leaves and flowers, plus swaying edge sprigs (every page) */
-  ["mg-bgsprig mg-bgsprig--top", "mg-bgsprig mg-bgsprig--bottom"].forEach(function (cls) {
-    var s = document.createElement("div");
-    s.className = cls;
-    s.setAttribute("aria-hidden", "true");
-    document.body.prepend(s);
-  });
-  if (!reduceMotion && window.HTMLCanvasElement) {
-    var cv = document.createElement("canvas");
-    cv.className = "mg-petals";
-    cv.setAttribute("aria-hidden", "true");
-    document.body.prepend(cv);
-    var ctx = cv.getContext("2d");
-    var dpr = Math.min(window.devicePixelRatio || 1, 2);
-    var W = 0, H = 0, bits = [];
-    var PETALS = ["232,138,155", "214,92,112", "244,176,188"]; // rose, berry, blush
-    var LEAVES = ["95,143,111", "141,181,154", "70,120,90"];    // moss, sage, fern
-    var wind = 0, windTarget = 0, nextGust = 4000 + Math.random() * 4000;
-    function spawn(anywhere) {
-      var r = Math.random();
-      var kind = r < 0.4 ? "leaf" : r < 0.82 ? "petal" : "bloom";
-      var leaf = kind === "leaf";
-      var pal = leaf ? LEAVES : PETALS;
+  const root = document.documentElement;
+  root.classList.add("mg-js"); // css uses this to hide cards until they fade in
+  const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const page = document.querySelector(".mg-page"); // portfolio pages only
+
+  /* 1. falling petals, leaves and flowers, plus swaying edge sprigs (every page) */
+  function addSprigs() {
+    ["mg-bgsprig mg-bgsprig--top", "mg-bgsprig mg-bgsprig--bottom"].forEach(function (className) {
+      const sprig = document.createElement("div");
+      sprig.className = className;
+      sprig.setAttribute("aria-hidden", "true");
+      document.body.prepend(sprig);
+    });
+  }
+
+  function startPetals() {
+    const PETAL_COLOURS = ["232,138,155", "214,92,112", "244,176,188"]; // rose, berry, blush
+    const LEAF_COLOURS = ["95,143,111", "141,181,154", "70,120,90"]; // moss, sage, fern
+    const MAX_PIECES = 34;
+    const FRAME_MS = 16.7; // one frame at 60 fps
+
+    const canvas = document.createElement("canvas");
+    canvas.className = "mg-petals";
+    canvas.setAttribute("aria-hidden", "true");
+    document.body.prepend(canvas);
+    const ctx = canvas.getContext("2d");
+    const pixelRatio = Math.min(window.devicePixelRatio || 1, 2);
+
+    let width = 0;
+    let height = 0;
+    const pieces = [];
+    let wind = 0;
+    let windTarget = 0;
+    let msToNextGust = 4000 + Math.random() * 4000;
+    let running = true;
+    let lastTime = 0;
+
+    function random(min, max) {
+      return min + Math.random() * (max - min);
+    }
+
+    // a new piece, at the top of the screen (or anywhere when the page first loads)
+    function newPiece(anywhere) {
+      const roll = Math.random();
+      const kind = roll < 0.4 ? "leaf" : roll < 0.82 ? "petal" : "bloom";
+      const colours = kind === "leaf" ? LEAF_COLOURS : PETAL_COLOURS;
       return {
         kind: kind,
-        leaf: leaf,
-        x: Math.random() * W,
-        y: anywhere ? Math.random() * H : -20,
-        s: leaf ? 4 + Math.random() * 4 : 3 + Math.random() * 3,
-        vy: 0.25 + Math.random() * 0.45,
+        x: Math.random() * width,
+        y: anywhere ? Math.random() * height : -20,
+        size: kind === "leaf" ? random(4, 8) : random(3, 6),
+        fallSpeed: random(0.25, 0.7),
         sway: Math.random() * Math.PI * 2,
-        swaySpeed: 0.006 + Math.random() * 0.01,
-        rot: Math.random() * Math.PI * 2,
-        vr: (Math.random() - 0.5) * 0.03,
-        a: 0.35 + Math.random() * 0.4,
-        c: pal[Math.floor(Math.random() * pal.length)]
+        swaySpeed: random(0.006, 0.016),
+        angle: Math.random() * Math.PI * 2,
+        spin: random(-0.015, 0.015),
+        opacity: random(0.35, 0.75),
+        colour: colours[Math.floor(Math.random() * colours.length)],
       };
     }
+
     function resize() {
-      W = window.innerWidth; H = window.innerHeight;
-      cv.width = W * dpr; cv.height = H * dpr;
-      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-      var n = Math.round(Math.min(34, (W * H) / 38000));
-      while (bits.length < n) bits.push(spawn(true));
-      bits.length = n;
+      width = window.innerWidth;
+      height = window.innerHeight;
+      canvas.width = width * pixelRatio;
+      canvas.height = height * pixelRatio;
+      ctx.setTransform(pixelRatio, 0, 0, pixelRatio, 0, 0);
+      const count = Math.round(Math.min(MAX_PIECES, (width * height) / 38000)); // fewer on small screens
+      while (pieces.length < count) pieces.push(newPiece(true));
+      pieces.length = count;
     }
-    function drawBit(b, alpha) {
+
+    function drawPiece(p, alpha) {
+      const s = p.size;
       ctx.save();
-      ctx.translate(b.x, b.y);
-      ctx.rotate(b.rot);
-      ctx.fillStyle = "rgba(" + b.c + "," + alpha + ")";
+      ctx.translate(p.x, p.y);
+      ctx.rotate(p.angle);
+      ctx.fillStyle = "rgba(" + p.colour + "," + alpha + ")";
       ctx.beginPath();
-      if (b.kind === "bloom") { // tiny five-petal flower with a gold centre
-        for (var k = 0; k < 5; k++) {
-          var ang = k * Math.PI * 2 / 5;
-          ctx.moveTo(Math.cos(ang) * b.s * 0.9 + b.s * 0.55, Math.sin(ang) * b.s * 0.9);
-          ctx.arc(Math.cos(ang) * b.s * 0.9, Math.sin(ang) * b.s * 0.9, b.s * 0.55, 0, Math.PI * 2);
+      if (p.kind === "bloom") {
+        // tiny five-petal flower with a gold centre
+        for (let k = 0; k < 5; k++) {
+          const a = (k * Math.PI * 2) / 5;
+          ctx.moveTo(Math.cos(a) * s * 0.9 + s * 0.55, Math.sin(a) * s * 0.9);
+          ctx.arc(Math.cos(a) * s * 0.9, Math.sin(a) * s * 0.9, s * 0.55, 0, Math.PI * 2);
         }
         ctx.fill();
         ctx.fillStyle = "rgba(240,190,80," + alpha + ")";
-        ctx.beginPath(); ctx.arc(0, 0, b.s * 0.42, 0, Math.PI * 2); ctx.fill();
-      } else if (b.leaf) { // pointed leaf with a centre vein
-        ctx.moveTo(-b.s * 1.6, 0);
-        ctx.quadraticCurveTo(0, -b.s, b.s * 1.6, 0);
-        ctx.quadraticCurveTo(0, b.s, -b.s * 1.6, 0);
+        ctx.beginPath();
+        ctx.arc(0, 0, s * 0.42, 0, Math.PI * 2);
+        ctx.fill();
+      } else if (p.kind === "leaf") {
+        // pointed leaf with a centre vein
+        ctx.moveTo(-s * 1.6, 0);
+        ctx.quadraticCurveTo(0, -s, s * 1.6, 0);
+        ctx.quadraticCurveTo(0, s, -s * 1.6, 0);
         ctx.fill();
         ctx.strokeStyle = "rgba(255,255,255," + alpha * 0.5 + ")";
         ctx.lineWidth = 0.6;
-        ctx.beginPath(); ctx.moveTo(-b.s * 1.3, 0); ctx.lineTo(b.s * 1.3, 0); ctx.stroke();
-      } else { // rounded petal with a notch
-        ctx.moveTo(0, b.s);
-        ctx.bezierCurveTo(-b.s * 1.4, b.s * 0.2, -b.s * 0.8, -b.s * 1.2, 0, -b.s * 0.6);
-        ctx.bezierCurveTo(b.s * 0.8, -b.s * 1.2, b.s * 1.4, b.s * 0.2, 0, b.s);
+        ctx.beginPath();
+        ctx.moveTo(-s * 1.3, 0);
+        ctx.lineTo(s * 1.3, 0);
+        ctx.stroke();
+      } else {
+        // rounded petal with a notch
+        ctx.moveTo(0, s);
+        ctx.bezierCurveTo(-s * 1.4, s * 0.2, -s * 0.8, -s * 1.2, 0, -s * 0.6);
+        ctx.bezierCurveTo(s * 0.8, -s * 1.2, s * 1.4, s * 0.2, 0, s);
         ctx.fill();
       }
       ctx.restore();
     }
-    var running = true, last = 0;
-    function draw(t) {
-      if (!running) return;
-      var dt = last ? Math.min((t - last) / 16.7, 3) : 1;
-      last = t;
-      ctx.clearRect(0, 0, W, H);
-      var dark = root.classList.contains("dark");
-      // breeze every few seconds
-      nextGust -= dt * 16.7;
-      if (nextGust <= 0) {
-        windTarget = windTarget ? 0 : (Math.random() < 0.5 ? -1 : 1) * (0.8 + Math.random() * 0.9);
-        nextGust = windTarget ? 2500 + Math.random() * 2000 : 6000 + Math.random() * 6000;
+
+    // a breeze picks up every 6-12 seconds, blows for 2-4 seconds, then settles
+    function updateWind(step) {
+      msToNextGust -= step * FRAME_MS;
+      if (msToNextGust <= 0) {
+        const blowing = windTarget !== 0;
+        windTarget = blowing ? 0 : (Math.random() < 0.5 ? -1 : 1) * random(0.8, 1.7);
+        msToNextGust = blowing ? random(6000, 12000) : random(2500, 4500);
       }
-      wind += (windTarget - wind) * 0.02 * dt;
-      for (var i = 0; i < bits.length; i++) {
-        var b = bits[i];
-        b.y += b.vy * dt;
-        b.sway += b.swaySpeed * dt;
-        b.x += (Math.sin(b.sway) * 0.5 + wind * (b.leaf ? 0.8 : 1.1)) * dt;
-        if (b.x < -30) b.x = W + 20; else if (b.x > W + 30) b.x = -20;
-        b.rot += (b.vr + wind * 0.01) * dt + Math.cos(b.sway) * 0.004 * dt;
-        if (b.y > H + 20) bits[i] = b = spawn(false);
-        drawBit(b, b.a * (dark ? 0.55 : 0.6));
-      }
-      requestAnimationFrame(draw);
+      wind += (windTarget - wind) * 0.02 * step;
     }
+
+    function frame(time) {
+      if (!running) return;
+      const step = lastTime ? Math.min((time - lastTime) / FRAME_MS, 3) : 1; // 1 = one normal frame
+      lastTime = time;
+      ctx.clearRect(0, 0, width, height);
+      updateWind(step);
+      const alphaScale = root.classList.contains("dark") ? 0.55 : 0.6;
+
+      for (let i = 0; i < pieces.length; i++) {
+        let p = pieces[i];
+        p.y += p.fallSpeed * step;
+        p.sway += p.swaySpeed * step;
+        p.x += (Math.sin(p.sway) * 0.5 + wind * (p.kind === "leaf" ? 0.8 : 1.1)) * step;
+        if (p.x < -30) p.x = width + 20;
+        else if (p.x > width + 30) p.x = -20;
+        p.angle += (p.spin + wind * 0.01) * step + Math.cos(p.sway) * 0.004 * step;
+        if (p.y > height + 20) p = pieces[i] = newPiece(false);
+        drawPiece(p, p.opacity * alphaScale);
+      }
+      requestAnimationFrame(frame);
+    }
+
     resize();
     window.addEventListener("resize", resize, { passive: true });
+    // pause while the tab is in the background
     document.addEventListener("visibilitychange", function () {
       running = !document.hidden;
-      if (running) { last = 0; requestAnimationFrame(draw); }
+      if (running) {
+        lastTime = 0;
+        requestAnimationFrame(frame);
+      }
     });
-    requestAnimationFrame(draw);
-  }
-
-  /* 1. scroll bar: thin bar at the top that fills as you scroll */
-  var bar = document.createElement("div");
-  bar.className = "mg-xpbar";
-  bar.setAttribute("aria-hidden", "true");
-  document.body.appendChild(bar);
-  var ticking = false;
-  function updateBar() {
-    var max = root.scrollHeight - window.innerHeight;
-    bar.style.transform = "scaleX(" + (max > 0 ? Math.min(window.scrollY / max, 1) : 0) + ")";
-    ticking = false;
-  }
-  window.addEventListener("scroll", function () {
-    if (!ticking) { ticking = true; requestAnimationFrame(updateBar); }
-  }, { passive: true });
-  updateBar();
-
-  /* 2. search label: screen readers hear the same shortcut that is shown */
-  var sb = document.getElementById("search-button");
-  var hint = document.getElementById("search-shortcut-hint");
-  if (sb && hint) {
-    var label = function () {
-      var want = "Search, shortcut " + hint.textContent.trim();
-      if (sb.getAttribute("aria-label") !== want) sb.setAttribute("aria-label", want);
-    };
-    label();
-    // the theme changes these after load, so keep them matched
-    new MutationObserver(label).observe(hint, { childList: true, characterData: true, subtree: true });
-    new MutationObserver(label).observe(sb, { attributes: true, attributeFilter: ["aria-label"] });
-  }
-
-  if (!home) return; // below runs only on portfolio pages
-
-  /* 3. typing role line in the hero */
-  var typeEl = home.querySelector(".mg-type");
-  if (typeEl && !reduceMotion) {
-    var words = [];
-    try { words = JSON.parse(typeEl.getAttribute("data-words")); } catch (e) { words = []; }
-    if (words.length > 1) {
-      var w = 0, c = words[0].length, deleting = true;
-      var step = function () {
-        if (deleting) {
-          c--;
-          if (c <= 0) { deleting = false; w = (w + 1) % words.length; }
-        } else {
-          c++;
-          if (c >= words[w].length) { deleting = true; typeEl.textContent = words[w]; return setTimeout(step, 1800); }
-        }
-        typeEl.textContent = words[w].slice(0, Math.max(c, 0));
-        setTimeout(step, deleting ? 40 : 80);
-      };
-      setTimeout(step, 2200);
-    }
-  }
-
-  /* 4. cards fade in on scroll, numbers count up */
-  var reveals = home.querySelectorAll(".mg-reveal");
-  var counters = home.querySelectorAll(".mg-count");
-  function countUp(el) {
-    var to = parseInt(el.getAttribute("data-to"), 10) || 0;
-    if (reduceMotion || to < 2) { el.textContent = to; return; }
-    var start = null, dur = 900;
-    function frame(t) {
-      if (!start) start = t;
-      var p = Math.min((t - start) / dur, 1);
-      el.textContent = Math.round(to * (1 - Math.pow(1 - p, 3)));
-      if (p < 1) requestAnimationFrame(frame);
-    }
-    el.textContent = 0;
     requestAnimationFrame(frame);
   }
-  if ("IntersectionObserver" in window) {
-    var io = new IntersectionObserver(function (entries) {
-      entries.forEach(function (e) {
-        if (!e.isIntersecting) return;
-        if (e.target.classList.contains("mg-count")) countUp(e.target);
-        else e.target.classList.add("is-visible");
-        io.unobserve(e.target);
-      });
-    }, { rootMargin: "0px 0px -8% 0px", threshold: 0.12 });
-    reveals.forEach(function (el) { io.observe(el); });
-    counters.forEach(function (el) { io.observe(el); });
-  } else {
-    reveals.forEach(function (el) { el.classList.add("is-visible"); });
+
+  addSprigs();
+  if (!reduceMotion && window.HTMLCanvasElement) startPetals();
+
+  /* 2. scroll bar: thin bar at the top that fills as you scroll */
+  const scrollBar = document.createElement("div");
+  scrollBar.className = "mg-xpbar";
+  scrollBar.setAttribute("aria-hidden", "true");
+  document.body.appendChild(scrollBar);
+  let barQueued = false;
+
+  function updateScrollBar() {
+    const scrollable = root.scrollHeight - window.innerHeight;
+    const progress = scrollable > 0 ? Math.min(window.scrollY / scrollable, 1) : 0;
+    scrollBar.style.transform = "scaleX(" + progress + ")";
+    barQueued = false;
   }
+  window.addEventListener(
+    "scroll",
+    function () {
+      if (!barQueued) {
+        barQueued = true;
+        requestAnimationFrame(updateScrollBar);
+      }
+    },
+    { passive: true },
+  );
+  updateScrollBar();
 
-  /* 5. gifs play while on screen, show a still frame when off screen */
-  var cards = home.querySelectorAll(".mg-playable");
-  function setup(card) {
-    var img = card.querySelector("img.mg-gif");
-    if (!img || !/\.gif($|\?)/i.test(img.getAttribute("src"))) return null;
-    var gif = img.getAttribute("src");
-    var api = { poster: null, playing: true, visible: false };
-    api.play = function () { if (!reduceMotion && api.poster && !api.playing) { img.src = gif; api.playing = true; } };
-    api.stop = function () { if (api.poster && api.playing) { img.src = api.poster; api.playing = false; } };
-    function makePoster() {
-      if (api.poster || !img.naturalWidth) return;
-      try {
-        var cvs = document.createElement("canvas");
-        var scale = Math.min(1, 900 / img.naturalWidth);
-        cvs.width = Math.round(img.naturalWidth * scale);
-        cvs.height = Math.round(img.naturalHeight * scale);
-        cvs.getContext("2d").drawImage(img, 0, 0, cvs.width, cvs.height);
-        api.poster = cvs.toDataURL("image/jpeg", 0.82);
-        if (reduceMotion || !api.visible) api.stop();
-      } catch (e) { /* keep the gif playing if no still frame */ }
-    }
-    if (img.complete && img.naturalWidth) makePoster();
-    else img.addEventListener("load", makePoster, { once: true });
-    return api;
-  }
-  var players = [];
-  cards.forEach(function (card) { var a = setup(card); if (a) { a.card = card; players.push(a); } });
-  if ("IntersectionObserver" in window) {
-    var playIO = new IntersectionObserver(function (entries) {
-      entries.forEach(function (e) {
-        var p = players.find(function (x) { return x.card === e.target; });
-        if (!p) return;
-        p.visible = e.isIntersecting;
-        (p.visible ? p.play : p.stop)();
-      });
-    }, { rootMargin: "100px 0px", threshold: 0 });
-    players.forEach(function (p) { playIO.observe(p.card); });
-  } else {
-    players.forEach(function (p) { p.visible = true; });
-  }
-
-  /* 6. all games filter buttons */
-  var filterBtns = home.querySelectorAll(".mg-filter");
-  var games = home.querySelectorAll(".mg-game");
-  var status = home.querySelector(".mg-filter-status");
-  filterBtns.forEach(function (btn) {
-    btn.addEventListener("click", function () {
-      var key = btn.getAttribute("data-filter");
-      filterBtns.forEach(function (b) { b.setAttribute("aria-pressed", String(b === btn)); });
-      var shown = 0;
-      games.forEach(function (g) {
-        var match = key === "all" || (" " + g.getAttribute("data-tags") + " ").indexOf(" " + key + " ") > -1;
-        g.hidden = !match;
-        if (match) { shown++; g.classList.add("is-visible"); }
-      });
-      if (status) status.textContent = key === "all"
-        ? "Showing all " + shown + " games"
-        : "Showing " + shown + " of " + games.length + " games: " + btn.textContent.replace(/^\W+/, "").trim();
-    });
-  });
-
-  /* 7. konami code secret: up up down down left right left right b a */
-  var toast = document.querySelector(".mg-toast");
-  var seq = ["ArrowUp", "ArrowUp", "ArrowDown", "ArrowDown", "ArrowLeft", "ArrowRight", "ArrowLeft", "ArrowRight", "b", "a"];
-  var pos = 0;
-  document.addEventListener("keydown", function (e) {
-    var k = e.key.length === 1 ? e.key.toLowerCase() : e.key;
-    pos = k === seq[pos] ? pos + 1 : (k === seq[0] ? 1 : 0);
-    if (pos === seq.length && toast) {
-      pos = 0;
-      toast.innerHTML = '<svg class="mg-icon" viewBox="0 0 24 24" aria-hidden="true" style="width:1.8rem;height:1.8rem;color:#f0c75e"><path d="M7.5 7h9a4 4 0 0 1 3.9 3.1l.9 4.3a2.6 2.6 0 0 1-4.5 2.2L15.2 15H8.8l-1.6 1.6a2.6 2.6 0 0 1-4.5-2.2l.9-4.3A4 4 0 0 1 7.5 7z"/><path d="M8 10v3M6.5 11.5h3"/></svg><span><strong>Secret achievement</strong>Cheat code found. You clearly play games too. Let\'s talk!</span>';
-      toast.hidden = false;
-      clearTimeout(toast._t);
-      toast._t = setTimeout(function () { toast.hidden = true; }, 6000);
-    }
-  });
-
-  /* 8. breakdown pages: highlight the section you are reading in the contents list */
-  var tocLinks = home.querySelectorAll(".mg-toc a[href^=\"#\"]");
-  if (tocLinks.length && "IntersectionObserver" in window) {
-    var targets = [];
-    tocLinks.forEach(function (a) {
-      var el = document.getElementById(decodeURIComponent(a.getAttribute("href").slice(1)));
-      if (el) targets.push({ el: el.closest("h2, h3") || el, link: a });
-    });
-    var setActive = function (link) {
-      tocLinks.forEach(function (a) { a.classList.remove("is-active"); a.removeAttribute("aria-current"); });
-      link.classList.add("is-active"); link.setAttribute("aria-current", "true");
+  /* 3. search label: screen readers hear the same shortcut that is shown */
+  const searchButton = document.getElementById("search-button");
+  const shortcutHint = document.getElementById("search-shortcut-hint");
+  if (searchButton && shortcutHint) {
+    const syncLabel = function () {
+      const label = "Search, shortcut " + shortcutHint.textContent.trim();
+      if (searchButton.getAttribute("aria-label") !== label)
+        searchButton.setAttribute("aria-label", label);
     };
-    var spy = new IntersectionObserver(function (entries) {
-      entries.forEach(function (e) {
-        if (!e.isIntersecting) return;
-        var hit = targets.find(function (x) { return x.el === e.target; });
-        if (hit) setActive(hit.link);
-      });
-    }, { rootMargin: "-10% 0px -65% 0px" });
-    targets.forEach(function (x) { spy.observe(x.el); });
+    syncLabel();
+    // the theme changes these after load, so keep them matched
+    new MutationObserver(syncLabel).observe(shortcutHint, {
+      childList: true,
+      characterData: true,
+      subtree: true,
+    });
+    new MutationObserver(syncLabel).observe(searchButton, {
+      attributes: true,
+      attributeFilter: ["aria-label"],
+    });
   }
 
+  if (!page) return; // everything below is for portfolio pages only
+
+  /* 4. typing role line in the hero (words come from data-words) */
+  const typingEl = page.querySelector(".mg-type");
+  if (typingEl && !reduceMotion) {
+    let words = [];
+    try {
+      words = JSON.parse(typingEl.getAttribute("data-words")) || [];
+    } catch (err) {
+      words = [];
+    }
+    if (words.length > 1) {
+      let wordIndex = 0;
+      let letters = words[0].length;
+      let deleting = true;
+      const typeNext = function () {
+        if (deleting) {
+          letters--;
+          if (letters <= 0) {
+            deleting = false;
+            wordIndex = (wordIndex + 1) % words.length;
+          }
+        } else {
+          letters++;
+          if (letters >= words[wordIndex].length) {
+            deleting = true;
+            typingEl.textContent = words[wordIndex];
+            setTimeout(typeNext, 1800); // pause on the full word
+            return;
+          }
+        }
+        typingEl.textContent = words[wordIndex].slice(0, Math.max(letters, 0));
+        setTimeout(typeNext, deleting ? 40 : 80);
+      };
+      setTimeout(typeNext, 2200);
+    }
+  }
+
+  /* 5. cards fade in on scroll, numbers count up */
+  const revealEls = page.querySelectorAll(".mg-reveal");
+  const counterEls = page.querySelectorAll(".mg-count");
+
+  function countUp(el) {
+    const target = parseInt(el.getAttribute("data-to"), 10) || 0;
+    if (reduceMotion || target < 2) {
+      el.textContent = target;
+      return;
+    }
+    const duration = 900;
+    let startTime = null;
+    const tick = function (time) {
+      if (!startTime) startTime = time;
+      const t = Math.min((time - startTime) / duration, 1);
+      el.textContent = Math.round(target * (1 - Math.pow(1 - t, 3))); // ease out
+      if (t < 1) requestAnimationFrame(tick);
+    };
+    el.textContent = 0;
+    requestAnimationFrame(tick);
+  }
+
+  if ("IntersectionObserver" in window) {
+    const revealObserver = new IntersectionObserver(
+      function (entries) {
+        entries.forEach(function (entry) {
+          if (!entry.isIntersecting) return;
+          if (entry.target.classList.contains("mg-count")) countUp(entry.target);
+          else entry.target.classList.add("is-visible");
+          revealObserver.unobserve(entry.target);
+        });
+      },
+      { rootMargin: "0px 0px -8% 0px", threshold: 0.12 },
+    );
+    revealEls.forEach(function (el) {
+      revealObserver.observe(el);
+    });
+    counterEls.forEach(function (el) {
+      revealObserver.observe(el);
+    });
+  } else {
+    revealEls.forEach(function (el) {
+      el.classList.add("is-visible");
+    });
+  }
+
+  /* 6. gifs play while on screen, show a still frame when off screen */
+  function makeGifPlayer(card) {
+    const img = card.querySelector("img.mg-gif");
+    if (!img || !/\.gif($|\?)/i.test(img.getAttribute("src"))) return null;
+    const gifSrc = img.getAttribute("src");
+    const player = { card: card, still: null, playing: true, onScreen: false };
+
+    player.play = function () {
+      if (!reduceMotion && player.still && !player.playing) {
+        img.src = gifSrc;
+        player.playing = true;
+      }
+    };
+    player.stop = function () {
+      if (player.still && player.playing) {
+        img.src = player.still;
+        player.playing = false;
+      }
+    };
+
+    // save the first frame as a still image
+    function saveStill() {
+      if (player.still || !img.naturalWidth) return;
+      try {
+        const canvas = document.createElement("canvas");
+        const scale = Math.min(1, 900 / img.naturalWidth);
+        canvas.width = Math.round(img.naturalWidth * scale);
+        canvas.height = Math.round(img.naturalHeight * scale);
+        canvas.getContext("2d").drawImage(img, 0, 0, canvas.width, canvas.height);
+        player.still = canvas.toDataURL("image/jpeg", 0.82);
+        if (reduceMotion || !player.onScreen) player.stop();
+      } catch (err) {
+        // keep the gif playing if no still frame
+      }
+    }
+    if (img.complete && img.naturalWidth) saveStill();
+    else img.addEventListener("load", saveStill, { once: true });
+    return player;
+  }
+
+  const players = [];
+  page.querySelectorAll(".mg-playable").forEach(function (card) {
+    const player = makeGifPlayer(card);
+    if (player) players.push(player);
+  });
+  if ("IntersectionObserver" in window) {
+    const playObserver = new IntersectionObserver(
+      function (entries) {
+        entries.forEach(function (entry) {
+          const player = players.find(function (p) {
+            return p.card === entry.target;
+          });
+          if (!player) return;
+          player.onScreen = entry.isIntersecting;
+          if (player.onScreen) player.play();
+          else player.stop();
+        });
+      },
+      { rootMargin: "100px 0px", threshold: 0 },
+    );
+    players.forEach(function (player) {
+      playObserver.observe(player.card);
+    });
+  } else {
+    players.forEach(function (player) {
+      player.onScreen = true;
+    });
+  }
+
+  /* 7. all games filter buttons (data-filter matches a tag in data-tags) */
+  const filterButtons = page.querySelectorAll(".mg-filter");
+  const gameCards = page.querySelectorAll(".mg-game");
+  const filterStatus = page.querySelector(".mg-filter-status");
+  filterButtons.forEach(function (button) {
+    button.addEventListener("click", function () {
+      const tag = button.getAttribute("data-filter");
+      filterButtons.forEach(function (b) {
+        b.setAttribute("aria-pressed", String(b === button));
+      });
+      let shown = 0;
+      gameCards.forEach(function (card) {
+        const tags = (card.getAttribute("data-tags") || "").split(" ");
+        const match = tag === "all" || tags.indexOf(tag) > -1;
+        card.hidden = !match;
+        if (match) {
+          shown++;
+          card.classList.add("is-visible");
+        }
+      });
+      if (filterStatus) {
+        filterStatus.textContent =
+          tag === "all"
+            ? "Showing all " + shown + " games"
+            : "Showing " +
+              shown +
+              " of " +
+              gameCards.length +
+              " games: " +
+              button.textContent.trim();
+      }
+    });
+  });
+
+  /* 8. konami code secret: up up down down left right left right b a */
+  const toast = document.querySelector(".mg-toast");
+  const toastMessage = document.getElementById("mg-toast-message");
+  const CODE = [
+    "ArrowUp",
+    "ArrowUp",
+    "ArrowDown",
+    "ArrowDown",
+    "ArrowLeft",
+    "ArrowRight",
+    "ArrowLeft",
+    "ArrowRight",
+    "b",
+    "a",
+  ];
+  let codeProgress = 0;
+  let toastTimer = null;
+  document.addEventListener("keydown", function (event) {
+    const key = event.key.length === 1 ? event.key.toLowerCase() : event.key;
+    if (key === CODE[codeProgress]) codeProgress++;
+    else codeProgress = key === CODE[0] ? 1 : 0;
+    if (codeProgress === CODE.length && toast && toastMessage) {
+      codeProgress = 0;
+      toast.replaceChildren(toastMessage.content.cloneNode(true));
+      toast.hidden = false;
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(function () {
+        toast.hidden = true;
+      }, 6000);
+    }
+  });
+
+  /* 9. breakdown pages: highlight the section you are reading in the contents list */
+  const tocLinks = page.querySelectorAll('.mg-toc a[href^="#"]');
+  if (tocLinks.length && "IntersectionObserver" in window) {
+    const sections = [];
+    tocLinks.forEach(function (link) {
+      const anchor = document.getElementById(
+        decodeURIComponent(link.getAttribute("href").slice(1)),
+      );
+      // the theme puts the id on an empty anchor inside the heading, so watch the heading
+      if (anchor) sections.push({ heading: anchor.closest("h2, h3") || anchor, link: link });
+    });
+    const setActive = function (activeLink) {
+      tocLinks.forEach(function (link) {
+        link.classList.remove("is-active");
+        link.removeAttribute("aria-current");
+      });
+      activeLink.classList.add("is-active");
+      activeLink.setAttribute("aria-current", "true");
+    };
+    const tocObserver = new IntersectionObserver(
+      function (entries) {
+        entries.forEach(function (entry) {
+          if (!entry.isIntersecting) return;
+          const hit = sections.find(function (s) {
+            return s.heading === entry.target;
+          });
+          if (hit) setActive(hit.link);
+        });
+      },
+      { rootMargin: "-10% 0px -65% 0px" },
+    );
+    sections.forEach(function (s) {
+      tocObserver.observe(s.heading);
+    });
+  }
 })();

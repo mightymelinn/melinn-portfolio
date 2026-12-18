@@ -50,7 +50,7 @@
     <ul class="mg-code">
       {{ range $i, $c := $a.code }}
         <li class="mg-card mg-reveal" style="--i: {{ $i }}">
-          <span class="mg-shield" aria-hidden="true"><svg class="mg-icon" viewBox="0 0 24 24" aria-hidden="true">{{ partial "line-icon.html" $c.icon }}</svg></span>
+          <span class="mg-shield" aria-hidden="true">{{ partial "line-icon.html" $c.icon }}</span>
           <div><h3>{{ $c.title }}</h3><p>{{ $c.text }}</p></div>
         </li>
       {{ end }}

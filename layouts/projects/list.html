@@ -17,7 +17,7 @@
           <a class="mg-bdlist__link" href="{{ $pg.RelPermalink }}">
             {{ with $pg.Resources.GetMatch "feature*" }}<span class="mg-media"><img class="nozoom" src="{{ .RelPermalink }}" alt="" loading="lazy" decoding="async"></span>{{ end }}
             <div class="mg-bdlist__body">
-              {{ with $pg.Params.award }}<span class="mg-banner"><svg class="mg-icon" viewBox="0 0 24 24" aria-hidden="true">{{ partial "line-icon.html" "medal" }}</svg>{{ . }}</span>{{ end }}
+              {{ with $pg.Params.award }}<span class="mg-banner">{{ partial "line-icon.html" "medal" }}{{ . }}</span>{{ end }}
               <h2>{{ $pg.Title }}</h2>
               <p>{{ $pg.Params.pitch | default $pg.Summary | plainify }}</p>
               {{ partial "home/specs.html" (dict "role" $f.role "genre" $f.genre "engine" $f.engine "team" $f.team "time" $f.duration) }}

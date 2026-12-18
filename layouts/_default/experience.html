@@ -43,7 +43,7 @@
           <ul class="mg-edu">
             {{ range hugo.Data.education }}
               <li>
-                <span class="mg-shield" aria-hidden="true"><svg class="mg-icon" viewBox="0 0 24 24" aria-hidden="true">{{ partial "line-icon.html" .icon }}</svg></span>
+                <span class="mg-shield" aria-hidden="true">{{ partial "line-icon.html" .icon }}</span>
                 <span><strong>{{ .title }}</strong>
                   {{ if .url }}<a class="mg-link mg-link--quiet" href="{{ .url }}" target="_blank" rel="noopener">{{ .school }}{{ with .note }} ({{ . }}){{ end }}</a>{{ else }}<span>{{ .school }}</span>{{ end }}
                 </span>
@@ -58,14 +58,7 @@
           <ul class="mg-trophies">
             {{ range hugo.Data.awards }}
               <li>
-                {{ if .url }}<a class="mg-trophy mg-trophy--{{ .tier }}" href="{{ .url }}"{{ if .external }} target="_blank" rel="noopener"{{ end }}>{{ else }}<div class="mg-trophy mg-trophy--{{ .tier }}">{{ end }}
-                  <span class="mg-shield" aria-hidden="true"><svg class="mg-icon" viewBox="0 0 24 24" aria-hidden="true">{{ partial "line-icon.html" (index (dict "gold" "trophy" "silver" "medal" "special" "star") .tier | default "trophy") }}</svg></span>
-                  <span class="mg-trophy__body">
-                    <span class="mg-trophy__title">{{ .title }}</span>
-                    <span class="mg-trophy__event">{{ .event }} {{ .year }}{{ with .detail }} · {{ . }}{{ end }}</span>
-                    {{ with .project }}<span class="mg-trophy__project">{{ . }} <span class="mg-arrow" aria-hidden="true">→</span></span>{{ end }}
-                  </span>
-                {{ if .url }}</a>{{ else }}</div>{{ end }}
+                {{ partial "trophy.html" (dict "award" .) }}
               </li>
             {{ end }}
           </ul>

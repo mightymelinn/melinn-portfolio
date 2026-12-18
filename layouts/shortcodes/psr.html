@@ -1,8 +1,16 @@
-{{/* problem, solution, result boxes. any can be left out: {{< psr problem="..." solution="..." result="..." >}} */}}
-{{ $cols := slice }}
-{{ range slice "problem" "solution" "result" }}{{ with $.Get . }}{{ $cols = $cols | append 1 }}{{ end }}{{ end }}
-<div class="mg-block mg-psr" style="--cols: {{ len $cols }}">
-{{- with .Get "problem" }}<div class="mg-psr__col mg-psr__col--problem"><p class="mg-psr__title"><svg class="mg-icon" viewBox="0 0 24 24" aria-hidden="true">{{ partial "line-icon.html" "sword" }}</svg> The problem</p>{{ . | $.Page.RenderString }}</div>{{ end -}}
-{{- with .Get "solution" }}<div class="mg-psr__col mg-psr__col--solution"><p class="mg-psr__title"><svg class="mg-icon" viewBox="0 0 24 24" aria-hidden="true">{{ partial "line-icon.html" "role" }}</svg> My solution</p>{{ . | $.Page.RenderString }}</div>{{ end -}}
-{{- with .Get "result" }}<div class="mg-psr__col mg-psr__col--result"><p class="mg-psr__title"><svg class="mg-icon" viewBox="0 0 24 24" aria-hidden="true">{{ partial "line-icon.html" "star" }}</svg> The result</p>{{ . | $.Page.RenderString }}</div>{{ end -}}
+{{/* problem, solution, result boxes. any can be left out
+   use: {{< psr problem="..." solution="..." result="..." >}} */}}
+{{- $boxes := slice
+  (dict "key" "problem" "title" "The problem" "icon" "sword")
+  (dict "key" "solution" "title" "My solution" "icon" "role")
+  (dict "key" "result" "title" "The result" "icon" "star") -}}
+{{- $filled := slice -}}
+{{- range $boxes }}{{ if $.Get .key }}{{ $filled = $filled | append . }}{{ end }}{{ end -}}
+<div class="mg-block mg-psr" style="--cols: {{ len $filled }}">
+  {{- range $filled }}
+  <div class="mg-psr__col mg-psr__col--{{ .key }}">
+    <p class="mg-psr__title">{{ partial "line-icon.html" .icon }} {{ .title }}</p>
+    {{ $.Get .key | $.Page.RenderString }}
+  </div>
+  {{- end }}
 </div>

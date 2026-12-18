@@ -80,16 +80,7 @@
         <ul class="mg-trophies">
           {{ range $i, $a := hugo.Data.awards }}
             <li class="mg-reveal" style="--i: {{ add $i 2 }}">
-              {{ if $a.url }}<a class="mg-trophy mg-trophy--{{ $a.tier }}" href="{{ $a.url }}"{{ if $a.external }} target="_blank" rel="noopener"{{ end }}>{{ else }}<div class="mg-trophy mg-trophy--{{ $a.tier }}">{{ end }}
-                <span class="mg-shield" aria-hidden="true"><svg class="mg-icon" viewBox="0 0 24 24" aria-hidden="true">{{ partial "line-icon.html" (index (dict "gold" "trophy" "silver" "medal" "special" "star") $a.tier | default "trophy") }}</svg></span>
-                <span class="mg-trophy__body">
-                  <span class="mg-trophy__title">{{ $a.title }}</span>
-                  <span class="mg-trophy__event">{{ $a.event }} {{ $a.year }}</span>
-                  {{ with $a.project }}<span class="mg-trophy__project">{{ . }} <span class="mg-arrow" aria-hidden="true">→</span></span>{{ end }}
-                  {{ if and $a.external (not $a.project) }}<span class="mg-trophy__project">View project <span class="mg-arrow" aria-hidden="true">{{ $ext }}</span></span>{{ end }}
-                  {{ if not $a.url }}{{ with $a.detail }}<span class="mg-trophy__event">{{ . }}</span>{{ end }}{{ end }}
-                </span>
-              {{ if $a.url }}</a>{{ else }}</div>{{ end }}
+              {{ partial "trophy.html" (dict "award" $a "home" true) }}
             </li>
           {{ end }}
         </ul>
@@ -110,7 +101,7 @@
             <img class="mg-gif nozoom" src="{{ $w.img }}" alt="" loading="lazy" decoding="async">
           </a>
           <div class="mg-winner__body">
-            <p class="mg-banner"><svg class="mg-icon" viewBox="0 0 24 24" aria-hidden="true">{{ partial "line-icon.html" "medal" }}</svg>{{ $w.award }}</p>
+            <p class="mg-banner">{{ partial "line-icon.html" "medal" }}{{ $w.award }}</p>
             <h3 class="mg-winner__title"><a href="{{ $w.url }}">{{ $w.title }}</a></h3>
             <p class="mg-winner__pitch">{{ $w.pitch }}</p>
             {{ partial "home/specs.html" $w }}
@@ -180,4 +171,9 @@
   </section>
 </div>
 
+{{/* secret message for the konami code. the script copies the template into the box so screen readers announce it */}}
 <div class="mg-toast" role="status" aria-live="polite" hidden></div>
+<template id="mg-toast-message">
+  {{ partial "line-icon.html" "genre" }}
+  <span><strong>Secret achievement</strong>Cheat code found. You clearly play games too. Let&rsquo;s talk!</span>
+</template>
