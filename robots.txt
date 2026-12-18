@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://mightymelinn.github.io/my-portfolio/sitemap.xml
