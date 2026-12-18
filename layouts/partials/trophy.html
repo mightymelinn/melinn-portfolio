@@ -3,7 +3,7 @@
    home = true shows the short homepage version */}}
 {{- $a := .award -}}
 {{- $ext := `&#8599;&#xFE0E;` | safeHTML -}}
-{{- if $a.url }}<a class="mg-trophy mg-trophy--{{ $a.tier }}" href="{{ $a.url }}"{{ if $a.external }} target="_blank" rel="noopener"{{ end }}>{{ else }}<div class="mg-trophy mg-trophy--{{ $a.tier }}">{{ end }}
+{{- if $a.url }}<a class="mg-trophy mg-trophy--{{ $a.tier }}" href="{{ partial "url.html" $a.url }}"{{ if $a.external }} target="_blank" rel="noopener"{{ end }}>{{ else }}<div class="mg-trophy mg-trophy--{{ $a.tier }}">{{ end }}
   <span class="mg-shield" aria-hidden="true">{{ partial "line-icon.html" $a.tier }}</span>
   <span class="mg-trophy__body">
     <span class="mg-trophy__title">{{ $a.title }}</span>

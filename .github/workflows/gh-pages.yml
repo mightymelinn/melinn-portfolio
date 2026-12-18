@@ -1,0 +1,40 @@
+# builds the site and publishes it to github pages on every push to master
+name: GitHub Pages
+
+on:
+  push:
+    branches:
+      - master
+  workflow_dispatch: # lets you run it by hand from the actions tab
+
+permissions:
+  contents: write # needed to push the built site to the gh-pages branch
+
+jobs:
+  build-deploy:
+    runs-on: ubuntu-24.04
+    concurrency:
+      group: ${{ github.workflow }}-${{ github.ref }}
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          submodules: true # downloads the blowfish theme
+          fetch-depth: 0
+
+      - name: Setup Hugo
+        uses: peaceiris/actions-hugo@v3
+        with:
+          hugo-version: "0.172.1" # same version as on my computer
+          extended: true # blowfish needs the extended version
+
+      - name: Build
+        run: hugo --gc --minify
+
+      - name: Deploy
+        uses: peaceiris/actions-gh-pages@v4
+        if: ${{ github.ref == 'refs/heads/master' }}
+        with:
+          github_token: ${{ secrets.GITHUB_TOKEN }}
+          publish_branch: gh-pages
+          publish_dir: ./public

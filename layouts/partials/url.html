@@ -1,0 +1,8 @@
+{{/* turns a site link like "/projects/x/" into the right address, also when the site lives in a subfolder (github pages)
+   links to other websites (https://...) are left as they are
+   use: {{ partial "url.html" "/projects/x/" }} */}}
+{{- $u := . | default "" -}}
+{{- if and (hasPrefix $u "/") (not (hasPrefix $u "//")) -}}
+  {{- $u = strings.TrimPrefix "/" $u | relURL -}}
+{{- end -}}
+{{- return $u -}}
