@@ -1,0 +1,32 @@
+{{ define "main" }}
+{{/* design breakdowns list: one card per page in content/projects/, ordered by weight */}}
+<div class="mg-page mg-bdlist-page">
+  <div class="mg-wrap">
+    {{/* page title */}}
+    <header class="mg-pagehead">
+      <p class="mg-label">Strategy guides</p>
+      <h1>{{ .Title }}</h1>
+      {{ with .Description }}<p>{{ . }}</p>{{ end }}
+    </header>
+    {{/* breakdown cards */}}
+    <ul class="mg-bdlist">
+      {{ range $i, $pg := .RegularPages.ByWeight }}
+        {{ $f := dict }}
+        {{ range $pg.Params.facts }}{{ $f = merge $f (dict (lower .k) .v) }}{{ end }}
+        <li class="mg-card mg-hover mg-reveal" style="--i: {{ mod $i 3 }}">
+          <a class="mg-bdlist__link" href="{{ $pg.RelPermalink }}">
+            {{ with $pg.Resources.GetMatch "feature*" }}<span class="mg-media"><img class="nozoom" src="{{ .RelPermalink }}" alt="" loading="lazy" decoding="async"></span>{{ end }}
+            <div class="mg-bdlist__body">
+              {{ with $pg.Params.award }}<span class="mg-banner"><svg class="mg-icon" viewBox="0 0 24 24" aria-hidden="true">{{ partial "line-icon.html" "medal" }}</svg>{{ . }}</span>{{ end }}
+              <h2>{{ $pg.Title }}</h2>
+              <p>{{ $pg.Params.pitch | default $pg.Summary | plainify }}</p>
+              {{ partial "home/specs.html" (dict "role" $f.role "genre" $f.genre "engine" $f.engine "team" $f.team "time" $f.duration) }}
+              <span class="mg-bdlist__cta">Design breakdown <span class="mg-arrow" aria-hidden="true">→</span></span>
+            </div>
+          </a>
+        </li>
+      {{ end }}
+    </ul>
+  </div>
+</div>
+{{ end }}

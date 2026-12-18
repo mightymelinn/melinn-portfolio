@@ -1,0 +1,41 @@
+# about page text (layout: layouts/_default/about.html)
+# intro
+title: "The knight behind the games"
+lead: "I'm Melinn, a level, gameplay and systems designer in Montreal. I design games that create connection, and I help other designers grow."
+# quick facts under the intro
+facts:
+  - { k: "20+", v: "games made" }
+  - { k: "5", v: "awards" }
+  - { k: "Since 17", v: "making games" }
+  - { k: "10K+", v: "reached on YouTube" }
+
+# origin story timeline
+path:
+  - { lvl: "Level 1", title: "The first game", text: "I made my first game at 17 and never stopped. Since then I've worked on indie titles and lots of fast-paced game jams." }
+  - { lvl: "Level 2", title: "Training arc", text: "Diploma in Game Design at Vancouver Film School, a Foundation in Game Design at Freedman Design Institute, and Game Design Skills' mechanics course (ongoing)." }
+  - { lvl: "Level 3", title: "Into the industry", text: "Game Designer at Blackbird Interactive on a multiplayer VR project, then playtester on Battlefield 6." }
+  - { lvl: "Now", title: "Next quest", text: "Building I Against Me in Unreal Engine 5, and looking for a game design internship." }
+
+# the knight's code. icon names: see layouts/partials/line-icon.html
+code:
+  - { icon: "role", title: "Resilience", text: "I come from a refugee background. It taught me to adapt fast and keep going, on hard projects and in life." }
+  - { icon: "heart", title: "Connection", text: "I design so players feel something, together. That goal shapes every mechanic and level I build." }
+  - { icon: "sprout", title: "Lift others up", text: "Helping others grow creatively matters to me as much as making memorable games." }
+
+# skill tree
+skills:
+  - { title: "Design", items: ["Gameplay design", "Level design", "Game mechanics", "Game systems", "Balancing & tuning", "World building"] }
+  - { title: "Tools", items: ["Unreal Engine 5", "Unity", "C# (basic) & visual scripting", "ProBuilder", "Miro · Jira · Perforce", "Adobe Creative Suite"] }
+  - { title: "Party skills", items: ["Cross-disciplinary collaboration", "Game design documents", "Leadership", "Creative problem-solving", "Picking up new tools fast", "Clear communication"] }
+
+# side quests (community links)
+sideQuests:
+  - { title: "Women in Games Ambassador", org: "Women in Games", url: "https://www.womeningames.org/", text: "Spoke publicly, reached 10K+ people on YouTube, and led inclusive local initiatives." }
+  - { title: "Volunteer Reviewer", org: "Amir Satvat's Games Community", url: "https://amirsatvat.com/", text: "Reviewed 25+ portfolios and LinkedIn profiles for people looking for jobs in games." }
+  - { title: "Marketing Collaborator", org: "Quiver Games Incubator", url: "https://www.quivergamesvancouver.com/", text: "Helped with content, the website and events for a nonprofit games community in Vancouver." }
+
+# youtube block
+youtube:
+  id: "H7BYVZ0o3gM"
+  channel: "https://www.youtube.com/@MIGHTYMELINN"
+  text: "I share lessons from my career and my journey into games."

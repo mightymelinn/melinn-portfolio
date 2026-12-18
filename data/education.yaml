@@ -1,0 +1,4 @@
+# training on the experience page. icon: cap or book
+- { icon: "cap", title: "Diploma in Game Design", school: "Vancouver Film School", url: "https://vfs.edu/programs/game-design" }
+- { icon: "book", title: "Mastering Game Mechanics", school: "Game Design Skills", note: "ongoing", url: "https://gamedesignskills.com/courses/mechanics-bootcamp-scale-depth-alexander-brazie/" }
+- { icon: "book", title: "Foundation in Game Design", school: "Freedman Design Institute", url: "https://www.freedmandesign.institute/" }

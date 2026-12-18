@@ -1,0 +1,22 @@
+# industry jobs, newest first
+# homepage shows role, org, when, summary, meta, via. experience page also shows points and tags
+- role: "Playtester"
+  org: "Battlefield 6"
+  via: "Contracted through TekSystems"
+  when: "Oct 2025"
+  summary: "Analysed core mechanics, level design and difficulty balance; feedback reports informed fixes and design changes."
+  points:
+    - "Analysed core mechanics, level design and difficulty balance"
+    - "Wrote detailed feedback reports that informed bug fixes and design changes"
+  meta: "Multiplayer shooter · Team of ~40"
+  tags: ["Multiplayer shooter", "Team of ~40"]
+- role: "Game Designer"
+  org: "Blackbird Interactive"
+  orgDetail: "Unannounced multiplayer VR project"
+  when: "Jan – Jun 2025"
+  summary: "Designed and tuned player controls, interaction systems and physics-based tools for an unannounced multiplayer VR project."
+  points:
+    - "Designed and tuned player controls, interaction systems and physics-based tools"
+    - "Built gameplay gyms (test levels) to support feature testing and iteration"
+  meta: "Unreal Engine 5 · Team of 28"
+  tags: ["Unreal Engine 5", "Team of 28", "VR"]

@@ -1,0 +1,8 @@
+{{/* small card. tone: good, hard or learn (postmortem colours). use: {{< card title="..." tone="good" >}} markdown {{< /card >}} */}}
+{{ $tone := .Get "tone" }}
+{{ $icons := dict "good" "trophy" "hard" "mountain" "learn" "book" }}
+<div class="mg-bcard{{ with $tone }} mg-bcard--{{ . }}{{ end }}">
+{{- with .Get "tag" }}<span class="mg-bcard__tag">{{ . }}</span>{{ end -}}
+{{- with .Get "title" }}<p class="mg-bcard__title">{{ with index $icons $tone }}<svg class="mg-icon" viewBox="0 0 24 24" aria-hidden="true">{{ partial "line-icon.html" . }}</svg>{{ end }}{{ . }}</p>{{ end -}}
+{{ .Inner | .Page.RenderString }}
+</div>

@@ -1,20 +1,31 @@
+# top menu (main) and footer menu. lower weight = further left
 [[main]]
-  name = "Projects"
-  pageRef = "projects"
+  name = "Highlights"
+  url = "/#highlights"
   weight = 10
+
+[[main]]
+  name = "Games"
+  url = "/#games"
+  weight = 20
+
+[[main]]
+  name = "Design breakdowns"
+  pageRef = "projects"
+  weight = 30
 
 [[main]]
   name = "Experience"
   pageRef = "experience"
-  weight = 20
+  weight = 40
 
 [[main]]
   name = "About"
   pageRef = "about"
-  weight = 30
+  weight = 50
 
 [[footer]]
-  name = "Projects"
+  name = "Design breakdowns"
   pageRef = "projects"
   weight = 10
 

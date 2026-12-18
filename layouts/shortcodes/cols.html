@@ -1,0 +1,2 @@
+{{/* pictures or cards side by side. n = number of columns (default 2): {{< cols n="3" >}} ... {{< /cols >}} */}}
+<div class="mg-block mg-cols" style="--cols: {{ .Get "n" | default 2 }}">{{ .Inner }}</div>

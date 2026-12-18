@@ -1,0 +1,7 @@
+# trophy hall, newest first
+# tier: gold, silver or special (sets shield colour and icon)
+- { tier: "gold", title: "Sponsor API Prize", detail: "Human Computer Lab", event: "Hack The North", year: 2026, url: "https://devpost.com/software/you-light-i-lift", external: true }
+- { tier: "gold", title: "Best Overall Game", event: "Quiver Games Incubator Game Jam", year: 2024, url: "/projects/andromeda-destroyer/", project: "Andromeda Destroyer" }
+- { tier: "silver", title: "2nd Place", event: "Thailand Horror Jam", year: 2024, url: "/projects/slice-suffer-serve/", project: "Slice, Suffer, Serve!" }
+- { tier: "gold", title: "Best Board Game Project", event: "Vancouver Film School", year: 2024, url: "/projects/loaded-elegance/", project: "Loaded Elegance" }
+- { tier: "special", title: "Scholarship Winner", detail: "Selected by Blackbird Interactive", event: "Women in Game Design", year: 2024 }

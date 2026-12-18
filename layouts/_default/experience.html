@@ -1,0 +1,77 @@
+{{ define "main" }}
+{{/* experience page. text lives in data/experience.yaml, education.yaml, awards.yaml */}}
+{{ $p := hugo.Data.profile }}
+{{ $ext := `&#8599;&#xFE0E;` | safeHTML }}
+<div class="mg-page mg-xp">
+  <div class="mg-wrap">
+    {{/* page title and buttons */}}
+    <header class="mg-pagehead">
+      <p class="mg-label">Quest log</p>
+      <h1>{{ .Title }}</h1>
+      <p>Studio experience, training and awards. {{ $p.status }} in {{ $p.location }}.</p>
+      <div class="mg-actions">
+        <a class="mg-btn mg-btn--primary" href="mailto:{{ $p.email }}"><span aria-hidden="true">{{ partial "icon.html" "envelope" }}</span> Email me</a>
+        <a class="mg-btn" href="{{ $p.linkedin }}" target="_blank" rel="noopener">LinkedIn <span class="mg-arrow" aria-hidden="true">{{ $ext }}</span></a>
+      </div>
+    </header>
+
+    <div class="mg-xp__grid">
+      {{/* industry jobs */}}
+      <section aria-labelledby="mg-xp-industry">
+        <header class="mg-section__head"><h2 id="mg-xp-industry">Industry experience</h2></header>
+        <ol class="mg-timeline">
+          {{ range $i, $j := hugo.Data.experience }}
+            <li class="mg-reveal" style="--i: {{ $i }}">
+              <article class="mg-card mg-job">
+                <div class="mg-job__top">
+                  <h3>{{ $j.role }}</h3>
+                  <span class="mg-job__when">{{ $j.when }}</span>
+                </div>
+                <p class="mg-job__org">{{ $j.org }}{{ with $j.orgDetail }} · {{ . }}{{ end }}{{ with $j.via }} · {{ . }}{{ end }}</p>
+                {{ with $j.points }}<ul class="mg-job__points">{{ range . }}<li>{{ . }}</li>{{ end }}</ul>{{ end }}
+                {{ with $j.tags }}<ul class="mg-chips" aria-label="Details">{{ range . }}<li class="mg-chip">{{ . }}</li>{{ end }}</ul>{{ end }}
+              </article>
+            </li>
+          {{ end }}
+        </ol>
+      </section>
+
+      <div class="mg-xp__side">
+        {{/* training */}}
+        <section class="mg-card mg-xp__box" aria-labelledby="mg-xp-edu">
+          <h2 id="mg-xp-edu" class="mg-label">Training</h2>
+          <ul class="mg-edu">
+            {{ range hugo.Data.education }}
+              <li>
+                <span class="mg-shield" aria-hidden="true"><svg class="mg-icon" viewBox="0 0 24 24" aria-hidden="true">{{ partial "line-icon.html" .icon }}</svg></span>
+                <span><strong>{{ .title }}</strong>
+                  {{ if .url }}<a class="mg-link mg-link--quiet" href="{{ .url }}" target="_blank" rel="noopener">{{ .school }}{{ with .note }} ({{ . }}){{ end }}</a>{{ else }}<span>{{ .school }}</span>{{ end }}
+                </span>
+              </li>
+            {{ end }}
+          </ul>
+        </section>
+
+        {{/* trophy hall */}}
+        <section class="mg-card mg-xp__box" aria-labelledby="mg-xp-awards">
+          <h2 id="mg-xp-awards" class="mg-label">Trophy hall · {{ len hugo.Data.awards }} awards</h2>
+          <ul class="mg-trophies">
+            {{ range hugo.Data.awards }}
+              <li>
+                {{ if .url }}<a class="mg-trophy mg-trophy--{{ .tier }}" href="{{ .url }}"{{ if .external }} target="_blank" rel="noopener"{{ end }}>{{ else }}<div class="mg-trophy mg-trophy--{{ .tier }}">{{ end }}
+                  <span class="mg-shield" aria-hidden="true"><svg class="mg-icon" viewBox="0 0 24 24" aria-hidden="true">{{ partial "line-icon.html" (index (dict "gold" "trophy" "silver" "medal" "special" "star") .tier | default "trophy") }}</svg></span>
+                  <span class="mg-trophy__body">
+                    <span class="mg-trophy__title">{{ .title }}</span>
+                    <span class="mg-trophy__event">{{ .event }} {{ .year }}{{ with .detail }} · {{ . }}{{ end }}</span>
+                    {{ with .project }}<span class="mg-trophy__project">{{ . }} <span class="mg-arrow" aria-hidden="true">→</span></span>{{ end }}
+                  </span>
+                {{ if .url }}</a>{{ else }}</div>{{ end }}
+              </li>
+            {{ end }}
+          </ul>
+        </section>
+      </div>
+    </div>
+  </div>
+</div>
+{{ end }}

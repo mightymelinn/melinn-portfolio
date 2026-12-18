@@ -1,0 +1,107 @@
+{{ define "main" }}
+{{/* about page. text lives in data/about.yaml, photo in content/about/ */}}
+{{ $a := hugo.Data.about }}
+{{ $p := hugo.Data.profile }}
+{{ $ext := `&#8599;&#xFE0E;` | safeHTML }}
+<div class="mg-page mg-about">
+
+  {{/* intro: photo, title, quick facts, buttons */}}
+  <section class="mg-about__intro mg-panel" aria-labelledby="mg-about-title">
+    {{ with .Resources.GetMatch "melinn.jpg" }}
+      <figure class="mg-portrait"><img class="nozoom" src="{{ .RelPermalink }}" alt="Photo of Melinn" width="{{ .Width }}" height="{{ .Height }}"></figure>
+    {{ end }}
+    <div>
+      <p class="mg-label">About · Character lore</p>
+      <h1 id="mg-about-title">{{ $a.title }}</h1>
+      <p class="mg-about__lead">{{ $a.lead }}</p>
+      <ul class="mg-facts" aria-label="Quick facts">
+        {{ range $a.facts }}<li><strong>{{ .k }}</strong> {{ .v }}</li>{{ end }}
+      </ul>
+      <div class="mg-actions">
+        <a class="mg-btn mg-btn--primary" href="mailto:{{ $p.email }}"><span aria-hidden="true">{{ partial "icon.html" "envelope" }}</span> Email me</a>
+        <a class="mg-btn" href="{{ "/#games" | relURL }}">View my games <span class="mg-arrow" aria-hidden="true">→</span></a>
+      </div>
+    </div>
+  </section>
+
+  {{/* origin story timeline */}}
+  <section class="mg-section" aria-labelledby="mg-path-title">
+    <header class="mg-section__head">
+      <p class="mg-label">Origin story</p>
+      <h2 id="mg-path-title">How I got here</h2>
+    </header>
+    <ol class="mg-path">
+      {{ range $i, $s := $a.path }}
+        <li class="mg-card mg-reveal" style="--i: {{ $i }}">
+          <p class="mg-path__lvl">{{ $s.lvl }}</p>
+          <h3>{{ $s.title }}</h3>
+          <p>{{ $s.text }}</p>
+        </li>
+      {{ end }}
+    </ol>
+  </section>
+
+  {{/* the knight's code (values) */}}
+  <section class="mg-section" aria-labelledby="mg-code-title">
+    <header class="mg-section__head">
+      <p class="mg-label">The knight's code</p>
+      <h2 id="mg-code-title">What drives my design</h2>
+    </header>
+    <ul class="mg-code">
+      {{ range $i, $c := $a.code }}
+        <li class="mg-card mg-reveal" style="--i: {{ $i }}">
+          <span class="mg-shield" aria-hidden="true"><svg class="mg-icon" viewBox="0 0 24 24" aria-hidden="true">{{ partial "line-icon.html" $c.icon }}</svg></span>
+          <div><h3>{{ $c.title }}</h3><p>{{ $c.text }}</p></div>
+        </li>
+      {{ end }}
+    </ul>
+  </section>
+
+  {{/* skill tree */}}
+  <section class="mg-section" aria-labelledby="mg-tree-title">
+    <header class="mg-section__head">
+      <p class="mg-label">Skill tree</p>
+      <h2 id="mg-tree-title">What I bring to a team</h2>
+    </header>
+    <div class="mg-tree">
+      {{ range $i, $s := $a.skills }}
+        <div class="mg-card mg-reveal" style="--i: {{ $i }}">
+          <h3>{{ $s.title }}</h3>
+          <ul>{{ range $s.items }}<li>{{ . }}</li>{{ end }}</ul>
+        </div>
+      {{ end }}
+    </div>
+  </section>
+
+  {{/* side quests: community and youtube */}}
+  <section class="mg-section" aria-labelledby="mg-side-title">
+    <header class="mg-section__head">
+      <p class="mg-label">Side quests</p>
+      <h2 id="mg-side-title">Community &amp; content</h2>
+    </header>
+    <div class="mg-side">
+      <div>
+        <ul class="mg-side__list">
+          {{ range $i, $q := $a.sideQuests }}
+            <li class="mg-card mg-reveal" style="--i: {{ $i }}">
+              <h3>{{ $q.title }}</h3>
+              <p class="mg-side__org"><a class="mg-link mg-link--quiet" href="{{ $q.url }}" target="_blank" rel="noopener">{{ $q.org }} <span class="mg-arrow" aria-hidden="true">{{ $ext }}</span></a></p>
+              <p>{{ $q.text }}</p>
+            </li>
+          {{ end }}
+        </ul>
+        <div class="mg-gallery">
+          {{ with $.Resources.GetMatch "women-in-games.jpg" }}<figure><img class="nozoom" src="{{ .RelPermalink }}" alt="Melinn at a Women in Games event" loading="lazy"><figcaption>Representing Women in Games</figcaption></figure>{{ end }}
+          {{ with $.Resources.GetMatch "design-books.jpg" }}<figure><img class="nozoom" src="{{ .RelPermalink }}" alt="A level design book on an e-reader" loading="lazy"><figcaption>Always reading about design</figcaption></figure>{{ end }}
+        </div>
+      </div>
+      <div class="mg-video mg-card">
+        <div class="mg-video__frame">
+          <iframe src="https://www.youtube-nocookie.com/embed/{{ $a.youtube.id }}" title="Melinn on YouTube" loading="lazy" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+        </div>
+        <p>{{ $a.youtube.text }} <a class="mg-link" href="{{ $a.youtube.channel }}" target="_blank" rel="noopener">Subscribe on YouTube <span class="mg-arrow" aria-hidden="true">{{ $ext }}</span></a></p>
+      </div>
+    </div>
+  </section>
+</div>
+{{ end }}

@@ -1,0 +1,183 @@
+{{/* homepage. text lives in data/: profile.yaml (hero, contact), experience.yaml (quests), awards.yaml (trophy hall), winners.yaml (award-winning games), games.yaml (all games) */}}
+{{ $p := hugo.Data.profile }}
+{{ $avatar := resources.Get "img/avatar.png" }}
+{{ $ext := `&#8599;&#xFE0E;` | safeHTML }}
+
+<div class="mg-page mg-home">
+
+  {{/* hero: intro, character sheet, quests, trophy hall */}}
+  <section class="mg-hero mg-panel" aria-labelledby="mg-hero-title">
+
+    <div class="mg-hero__top">
+      <div>
+        <p class="mg-status"><span class="mg-status__dot" aria-hidden="true"></span>{{ $p.status }} · {{ $p.location }}</p>
+        <h1 id="mg-hero-title" class="mg-hero__title">
+          Hi, I'm {{ $p.name }}.
+          <span class="mg-hero__role">
+            <span class="mg-sr">{{ $p.rolesFull }}</span>
+            <span aria-hidden="true"><span class="mg-type" data-words='{{ $p.roles | jsonify }}'>{{ index $p.roles 0 }}</span><span class="mg-caret"></span></span>
+          </span>
+        </h1>
+        <p class="mg-hero__pitch">{{ $p.pitch }}</p>
+        <div class="mg-actions">
+          <a class="mg-btn mg-btn--primary" href="#winners"><span aria-hidden="true">&#9654;&#xFE0E;</span> View my games</a>
+          <a class="mg-btn" href="mailto:{{ $p.email }}"><span aria-hidden="true">{{ partial "icon.html" "envelope" }}</span> Email me</a>
+        </div>
+      </div>
+
+      {{/* character sheet */}}
+      <aside class="mg-sheet" aria-labelledby="mg-sheet-title">
+        <p id="mg-sheet-title" class="mg-label">{{ $p.sheetTitle }}</p>
+        <div class="mg-sheet__head">
+          {{ with $avatar }}<img class="mg-sheet__avatar nozoom" src="{{ .RelPermalink }}" width="88" height="88" alt="Cartoon avatar of Melinn">{{ end }}
+          <dl class="mg-sheet__rows">
+            <div><dt>Name</dt><dd class="mg-sheet__name">{{ $p.name }}</dd></div>
+            <div><dt>Class</dt><dd>{{ $p.class }}</dd></div>
+            <div><dt>Guild</dt><dd>{{ $p.guild }}</dd></div>
+            <div><dt>Trained at</dt><dd>{{ $p.training }}</dd></div>
+          </dl>
+        </div>
+        <ul class="mg-stats" aria-label="Stats">
+          {{ range $p.stats }}
+            <li><span class="mg-stats__value"><span class="mg-count" data-to="{{ .value }}">{{ .value }}</span>{{ .suffix }}</span><span class="mg-stats__label">{{ .label }}</span></li>
+          {{ end }}
+        </ul>
+        <p class="mg-label mg-label--sm">Loadout</p>
+        <ul class="mg-chips" aria-label="Tools">
+          {{ range $p.loadout }}<li class="mg-chip">{{ . }}</li>{{ end }}
+        </ul>
+        <ul class="mg-socials" aria-label="Find me online">
+          <li><a href="{{ $p.linkedin }}" target="_blank" rel="noopener" aria-label="LinkedIn">{{ partial "icon.html" "linkedin" }}</a></li>
+          <li><a href="{{ $p.itch }}" target="_blank" rel="noopener" aria-label="itch.io">{{ partial "icon.html" "itch-io" }}</a></li>
+          <li><a href="{{ $p.youtube }}" target="_blank" rel="noopener" aria-label="YouTube">{{ partial "icon.html" "youtube" }}</a></li>
+          <li><a href="mailto:{{ $p.email }}" aria-label="Email">{{ partial "icon.html" "envelope" }}</a></li>
+        </ul>
+      </aside>
+    </div>
+
+    <div id="highlights" class="mg-highlights">
+      {{/* quests completed (data/experience.yaml) */}}
+      <section aria-labelledby="mg-quests-title">
+        <h2 id="mg-quests-title" class="mg-label">Quests completed · Industry</h2>
+        <ol class="mg-quests">
+          {{ range $i, $q := hugo.Data.experience }}
+            <li class="mg-quest mg-reveal" style="--i: {{ $i }}">
+              <div class="mg-quest__top">
+                <p class="mg-quest__role"><strong>{{ $q.role }}</strong> · {{ $q.org }}</p>
+                <p class="mg-quest__when">{{ $q.when }}</p>
+              </div>
+              <p class="mg-quest__summary">{{ $q.summary }}</p>
+              <p class="mg-quest__meta">{{ $q.meta }}{{ with $q.via }} · {{ . }}{{ end }}</p>
+            </li>
+          {{ end }}
+        </ol>
+        <a class="mg-link" href="{{ "experience/" | relURL }}">Full experience &amp; education <span class="mg-arrow" aria-hidden="true">→</span></a>
+      </section>
+
+      {{/* trophy hall (data/awards.yaml) */}}
+      <section id="awards" aria-labelledby="mg-awards-title">
+        <h2 id="mg-awards-title" class="mg-label">Trophy hall · {{ len hugo.Data.awards }} awards</h2>
+        <ul class="mg-trophies">
+          {{ range $i, $a := hugo.Data.awards }}
+            <li class="mg-reveal" style="--i: {{ add $i 2 }}">
+              {{ if $a.url }}<a class="mg-trophy mg-trophy--{{ $a.tier }}" href="{{ $a.url }}"{{ if $a.external }} target="_blank" rel="noopener"{{ end }}>{{ else }}<div class="mg-trophy mg-trophy--{{ $a.tier }}">{{ end }}
+                <span class="mg-shield" aria-hidden="true"><svg class="mg-icon" viewBox="0 0 24 24" aria-hidden="true">{{ partial "line-icon.html" (index (dict "gold" "trophy" "silver" "medal" "special" "star") $a.tier | default "trophy") }}</svg></span>
+                <span class="mg-trophy__body">
+                  <span class="mg-trophy__title">{{ $a.title }}</span>
+                  <span class="mg-trophy__event">{{ $a.event }} {{ $a.year }}</span>
+                  {{ with $a.project }}<span class="mg-trophy__project">{{ . }} <span class="mg-arrow" aria-hidden="true">→</span></span>{{ end }}
+                  {{ if and $a.external (not $a.project) }}<span class="mg-trophy__project">View project <span class="mg-arrow" aria-hidden="true">{{ $ext }}</span></span>{{ end }}
+                  {{ if not $a.url }}{{ with $a.detail }}<span class="mg-trophy__event">{{ . }}</span>{{ end }}{{ end }}
+                </span>
+              {{ if $a.url }}</a>{{ else }}</div>{{ end }}
+            </li>
+          {{ end }}
+        </ul>
+      </section>
+    </div>
+  </section>
+
+  {{/* award-winning games (data/winners.yaml) */}}
+  <section id="winners" class="mg-section" aria-labelledby="mg-winners-title">
+    <header class="mg-section__head">
+      <p class="mg-label">Boss levels cleared</p>
+      <h2 id="mg-winners-title">Award-winning games</h2>
+    </header>
+    <ul class="mg-winners">
+      {{ range $i, $w := hugo.Data.winners }}
+        <li class="mg-winner mg-card mg-hover mg-reveal mg-playable" style="--i: {{ $i }}">
+          <a class="mg-media" href="{{ $w.url }}" tabindex="-1" aria-hidden="true">
+            <img class="mg-gif nozoom" src="{{ $w.img }}" alt="" loading="lazy" decoding="async">
+          </a>
+          <div class="mg-winner__body">
+            <p class="mg-banner"><svg class="mg-icon" viewBox="0 0 24 24" aria-hidden="true">{{ partial "line-icon.html" "medal" }}</svg>{{ $w.award }}</p>
+            <h3 class="mg-winner__title"><a href="{{ $w.url }}">{{ $w.title }}</a></h3>
+            <p class="mg-winner__pitch">{{ $w.pitch }}</p>
+            {{ partial "home/specs.html" $w }}
+            <p class="mg-winner__contrib"><strong>My contribution</strong>{{ $w.contribution }}</p>
+            <div class="mg-winner__actions">
+              <a class="mg-link" href="{{ $w.url }}">Design breakdown <span class="mg-arrow" aria-hidden="true">→</span></a>
+              {{ with $w.play }}<a class="mg-link mg-link--quiet" href="{{ .url }}" target="_blank" rel="noopener">{{ .label }} <span class="mg-arrow" aria-hidden="true">{{ $ext }}</span></a>{{ end }}
+            </div>
+          </div>
+        </li>
+      {{ end }}
+    </ul>
+  </section>
+
+  {{/* all games with filters (data/games.yaml, filter names come from each game's tags) */}}
+  <section id="games" class="mg-section" aria-labelledby="mg-games-title">
+    <header class="mg-section__head">
+      <p class="mg-label">Level select</p>
+      <h2 id="mg-games-title">All games</h2>
+    </header>
+    <div class="mg-filters" role="group" aria-label="Filter games">
+      {{ $filters := slice
+        (dict "key" "all" "label" "All")
+        (dict "key" "award" "label" "Award winners")
+        (dict "key" "level" "label" "Level design")
+        (dict "key" "systems" "label" "Gameplay & systems")
+        (dict "key" "unreal" "label" "Unreal Engine 5")
+        (dict "key" "unity" "label" "Unity")
+        (dict "key" "jam" "label" "Game jams")
+        (dict "key" "tabletop" "label" "Tabletop") }}
+      {{ range $filters }}
+        <button type="button" class="mg-filter" data-filter="{{ .key }}" aria-pressed="{{ if eq .key "all" }}true{{ else }}false{{ end }}">{{ .label }}</button>
+      {{ end }}
+    </div>
+    <p class="mg-filter-status" role="status" aria-live="polite">Showing all {{ len hugo.Data.games }} games</p>
+    <ul class="mg-games">
+      {{ range $i, $g := hugo.Data.games }}
+        <li class="mg-game mg-card{{ if $g.url }} mg-hover{{ end }} mg-reveal mg-playable" data-tags="{{ delimit $g.tags " " }}" style="--i: {{ mod $i 3 }}">
+          {{/* no url = plain card without a button */}}
+          {{ if $g.url }}<a class="mg-game__link" href="{{ $g.url }}"{{ if $g.external }} target="_blank" rel="noopener"{{ end }}>{{ else }}<div class="mg-game__link">{{ end }}
+            <span class="mg-media">
+              <img class="mg-gif nozoom" src="{{ $g.img }}" alt="" loading="lazy" decoding="async">
+              {{ with $g.award }}<span class="mg-badge">{{ . }}</span>{{ end }}
+              {{ with $g.status }}<span class="mg-badge mg-badge--status">{{ . }}</span>{{ end }}
+            </span>
+            <div class="mg-game__body">
+              <span class="mg-game__title">{{ $g.title }}</span>
+              {{ partial "home/specs.html" $g }}
+              {{ with $g.url }}<span class="mg-game__cta">{{ $g.cta }} <span class="mg-arrow" aria-hidden="true">{{ if $g.external }}{{ $ext }}{{ else }}→{{ end }}</span></span>{{ end }}
+            </div>
+          {{ if $g.url }}</a>{{ else }}</div>{{ end }}
+        </li>
+      {{ end }}
+    </ul>
+  </section>
+
+  {{/* contact panel */}}
+  <section id="contact" class="mg-section mg-panel mg-contact" aria-labelledby="mg-contact-title">
+    <p class="mg-label mg-blink">Press start to connect</p>
+    <h2 id="mg-contact-title">Let's build something players remember</h2>
+    <p>I'm looking for a game design internship and I'm open to collaborations.</p>
+    <div class="mg-actions mg-actions--center">
+      <a class="mg-btn mg-btn--primary" href="mailto:{{ $p.email }}"><span aria-hidden="true">{{ partial "icon.html" "envelope" }}</span> Email me</a>
+      <a class="mg-btn" href="{{ $p.linkedin }}" target="_blank" rel="noopener">LinkedIn <span class="mg-arrow" aria-hidden="true">{{ $ext }}</span></a>
+      <a class="mg-btn" href="{{ $p.itch }}" target="_blank" rel="noopener">itch.io <span class="mg-arrow" aria-hidden="true">{{ $ext }}</span></a>
+    </div>
+  </section>
+</div>
+
+<div class="mg-toast" role="status" aria-live="polite" hidden></div>

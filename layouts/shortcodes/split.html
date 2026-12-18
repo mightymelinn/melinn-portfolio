@@ -1,0 +1,6 @@
+{{/* picture beside text. src = file in the page folder, flip="true" puts the picture on the right */}}
+{{ $img := .Page.Resources.Get (.Get "src") }}
+<div class="mg-block mg-split{{ if eq (.Get "flip") "true" }} mg-split--flip{{ end }}">
+  {{ with $img }}<figure><img src="{{ .RelPermalink }}" alt="{{ $.Get "alt" }}" loading="lazy" decoding="async">{{ with $.Get "caption" }}<figcaption>{{ . }}</figcaption>{{ end }}</figure>{{ end }}
+  <div>{{ .Inner | .Page.RenderString }}</div>
+</div>

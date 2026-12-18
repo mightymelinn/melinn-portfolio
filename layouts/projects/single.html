@@ -1,0 +1,95 @@
+{{ define "main" }}
+{{/* design breakdown page. front matter: award, pitch, play, facts, highlights. body: markdown + shortcodes in layouts/shortcodes */}}
+{{ $p := hugo.Data.profile }}
+{{ $ext := `&#8599;&#xFE0E;` | safeHTML }}
+{{ $feature := .Resources.GetMatch "feature*" }}
+<article class="mg-page mg-bd">
+  <div class="mg-wrap">
+    {{/* back to all breakdowns */}}
+    <nav class="mg-crumb" aria-label="Breadcrumb">
+      <a class="mg-link mg-link--quiet" href="{{ .CurrentSection.RelPermalink }}"><span class="mg-arrow" aria-hidden="true">←</span> All design breakdowns</a>
+    </nav>
+
+    {{/* title, pitch, tags, buttons, main picture (feature.* in the page folder) */}}
+    <header class="mg-bd__head">
+      <div>
+        {{ with .Params.award }}<p class="mg-banner"><svg class="mg-icon" viewBox="0 0 24 24" aria-hidden="true">{{ partial "line-icon.html" "medal" }}</svg>{{ . }}</p>{{ end }}
+        <h1>{{ .Title }}</h1>
+        <p class="mg-bd__pitch">{{ .Params.pitch | default .Summary | plainify }}</p>
+        {{ with .Params.tags }}
+          <ul class="mg-chips" aria-label="Tags">{{ range . }}<li class="mg-chip">{{ . }}</li>{{ end }}</ul>
+        {{ end }}
+        <div class="mg-actions">
+          {{ with .Params.play }}<a class="mg-btn mg-btn--primary" href="{{ .url }}" target="_blank" rel="noopener"><span aria-hidden="true">&#9654;&#xFE0E;</span> {{ .label }} <span class="mg-arrow" aria-hidden="true">{{ $ext }}</span></a>{{ end }}
+          {{ if in .RawContent "## Postmortem" }}<a class="mg-btn" href="#postmortem">Jump to postmortem <span class="mg-arrow" aria-hidden="true">↓</span></a>{{ end }}
+        </div>
+      </div>
+      {{ with $feature }}
+        <figure class="mg-bd__media"><img class="nozoom" src="{{ .RelPermalink }}" alt="{{ $.Title }} gameplay" decoding="async"></figure>
+      {{ end }}
+    </header>
+
+    {{/* fact tiles (front matter: facts) */}}
+    {{ with .Params.facts }}
+      <dl class="mg-factgrid">
+        {{ range $i, $f := . }}
+          <div class="mg-fact mg-reveal" style="--i: {{ $i }}">
+            <dt><span class="mg-shield" aria-hidden="true"><svg class="mg-icon" viewBox="0 0 24 24">{{ partial "line-icon.html" $f.k }}</svg></span>{{ $f.k }}</dt>
+            <dd>{{ $f.v }}</dd>
+          </div>
+        {{ end }}
+      </dl>
+    {{ end }}
+
+    {{/* at a glance (front matter: highlights) */}}
+    {{ with .Params.highlights }}
+      <section class="mg-glance" aria-labelledby="mg-glance-title">
+        <p id="mg-glance-title" class="mg-label">At a glance · 30-second read</p>
+        <ol>{{ range $i, $h := . }}<li class="mg-reveal" style="--i: {{ $i }}">{{ $h | markdownify }}</li>{{ end }}</ol>
+      </section>
+    {{ end }}
+
+    {{/* contents list + page text */}}
+    <div class="mg-bd__body">
+      {{ if .TableOfContents }}
+        <aside class="mg-toc" aria-label="On this page">
+          <details open>
+            <summary>On this page</summary>
+            {{ .TableOfContents }}
+          </details>
+        </aside>
+      {{ end }}
+      <div class="mg-prose prose dark:prose-invert max-w-none">
+        {{ .Content }}
+      </div>
+    </div>
+
+    {{/* previous / next breakdown (ordered by weight) */}}
+    {{ $pages := .CurrentSection.RegularPages.ByWeight }}
+    {{ $prev := "" }}{{ $next := "" }}
+    {{ range $i, $pg := $pages }}
+      {{ if eq $pg.RelPermalink $.RelPermalink }}
+        {{ if gt $i 0 }}{{ $prev = index $pages (sub $i 1) }}{{ end }}
+        {{ if lt (add $i 1) (len $pages) }}{{ $next = index $pages (add $i 1) }}{{ end }}
+      {{ end }}
+    {{ end }}
+    {{ if or $prev $next }}
+      <nav class="mg-next" aria-label="More breakdowns">
+        {{ with $prev }}<a class="mg-card mg-hover" href="{{ .RelPermalink }}"><small><span class="mg-arrow" aria-hidden="true">←</span> Previous</small><strong>{{ .Title }}</strong></a>{{ end }}
+        {{ with $next }}<a class="mg-card mg-hover" href="{{ .RelPermalink }}"><small>Next <span class="mg-arrow" aria-hidden="true">→</span></small><strong>{{ .Title }}</strong></a>{{ end }}
+      </nav>
+    {{ end }}
+
+    {{/* contact panel */}}
+    <section class="mg-panel mg-contact" aria-labelledby="mg-bd-contact">
+      <p class="mg-label">Like what you see?</p>
+      <h2 id="mg-bd-contact">Let's build something players remember</h2>
+      <p>I'm looking for a game design internship and I'm open to collaborations.</p>
+      <div class="mg-actions mg-actions--center">
+        <a class="mg-btn mg-btn--primary" href="mailto:{{ $p.email }}"><span aria-hidden="true">{{ partial "icon.html" "envelope" }}</span> Email me</a>
+        <a class="mg-btn" href="{{ "/#games" | relURL }}">View my games <span class="mg-arrow" aria-hidden="true">→</span></a>
+      </div>
+    </section>
+  </div>
+</article>
+{{ end }}

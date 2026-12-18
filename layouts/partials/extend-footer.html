@@ -1,0 +1,4 @@
+{{/* loads assets/js/melinn.js (animations, filters, gif play) */}}
+{{- with resources.Get "js/melinn.js" | resources.Minify | resources.Fingerprint "sha256" -}}
+<script defer src="{{ .RelPermalink }}" integrity="{{ .Data.Integrity }}"></script>
+{{- end -}}
