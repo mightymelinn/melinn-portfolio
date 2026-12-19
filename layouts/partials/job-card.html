@@ -1,6 +1,7 @@
 {{/* one job or community role card, used on the experience page and the about page
    use: {{ partial "job-card.html" . }}
-   fields: role, when, org, url, orgDetail, via, about, points, tags, events, link { label, url } */}}
+   fields: role, when, org, url, about, points, events, link { label, url }
+   jobs also: project, engine, team, contract (shown as chips, see job-facts.html) */}}
 {{- $ext := `&#8599;&#xFE0E;` | safeHTML -}}
 <article class="mg-card mg-job">
   <div class="mg-job__top">
@@ -9,11 +10,10 @@
   </div>
   <p class="mg-job__org">
     {{- if .url }}<a class="mg-link mg-link--quiet" href="{{ partial "url.html" .url }}" target="_blank" rel="noopener">{{ .org }} <span class="mg-arrow" aria-hidden="true">{{ $ext }}</span></a>{{ else }}{{ .org }}{{ end }}
-    {{- with .orgDetail }} · {{ . }}{{ end }}{{ with .via }} · {{ . }}{{ end -}}
   </p>
   {{- with .about }}<p class="mg-job__about">{{ . }}</p>{{ end }}
   {{- with .points }}<ul class="mg-job__points">{{ range . }}<li>{{ . }}</li>{{ end }}</ul>{{ end }}
-  {{- with .tags }}<ul class="mg-chips" aria-label="Details">{{ range . }}<li class="mg-chip">{{ . }}</li>{{ end }}</ul>{{ end }}
+  {{- with partial "job-facts.html" . }}<ul class="mg-chips" aria-label="Details">{{ range . }}<li class="mg-chip">{{ . }}</li>{{ end }}</ul>{{ end }}
   {{- with .events }}
   <p class="mg-job__label">Events</p>
   <ul class="mg-chips" aria-label="Events">{{ range . }}<li class="mg-chip">{{ . }}</li>{{ end }}</ul>

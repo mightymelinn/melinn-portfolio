@@ -1,32 +1,34 @@
 # industry jobs, newest first
-# homepage shows role, org, when, summary, meta, via. experience page also shows points and tags
+# homepage shows role, org, when, summary and the facts. experience page shows points instead of summary
+# facts (same order everywhere, leave one out to hide it): project, engine, team, contract
 - role: "Translator"
   org: "Lionbridge Games"
-  via: "Freelance, remote"
   when: "Sep 2026 – Present"
   summary: "Translate and transcribe Thai-to-English player materials for major esports tournaments, and check manual and AI-assisted translations for quality."
   points:
     - "Translate and transcribe Thai-to-English player materials for major esports tournaments"
     - "Run quality checks on manual and AI-assisted translations to deliver polished localized subtitles for promotional materials"
-  meta: "Localization · Esports"
-  tags: ["Localization", "Esports", "Thai to English", "QA"]
+  project: "Esports localization (Thai–English)"
+  contract: "Freelance, remote"
+
 - role: "Playtester"
   org: "Battlefield 6"
-  via: "Contracted through TekSystems"
   when: "Oct 2025"
   summary: "Analysed core mechanics, level design and difficulty balance; feedback reports informed fixes and design changes."
   points:
     - "Analysed core mechanics, level design and difficulty balance"
     - "Wrote detailed feedback reports that informed bug fixes and design changes"
-  meta: "Multiplayer shooter · Team of ~40"
-  tags: ["Multiplayer shooter", "Team of ~40"]
+  project: "Multiplayer shooter"
+  team: "~40 people"
+  contract: "Contract via TekSystems"
+
 - role: "Game Designer"
   org: "Blackbird Interactive"
-  orgDetail: "Unannounced multiplayer VR project"
   when: "Jan – Jun 2025"
   summary: "Designed and tuned player controls, interaction systems and physics-based tools for an unannounced multiplayer VR project."
   points:
     - "Designed and tuned player controls, interaction systems and physics-based tools"
     - "Built gameplay gyms (test levels) to support feature testing and iteration"
-  meta: "Unreal Engine 5 · Team of 28"
-  tags: ["Unreal Engine 5", "Team of 28", "VR"]
+  project: "Unannounced multiplayer VR game"
+  engine: "Unreal Engine 5"
+  team: "28 people"

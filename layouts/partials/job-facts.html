@@ -1,0 +1,7 @@
+{{/* a job's facts in one fixed order: project, engine, team, contract
+   use: {{ $facts := partial "job-facts.html" . }}. a missing fact is skipped */}}
+{{- $facts := slice -}}
+{{- range slice "project" "engine" "team" "contract" -}}
+  {{- with index $ . }}{{ $facts = $facts | append . }}{{ end -}}
+{{- end -}}
+{{- return $facts -}}

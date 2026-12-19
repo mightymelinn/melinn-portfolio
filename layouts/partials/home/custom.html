@@ -12,7 +12,7 @@
       <div>
         <p class="mg-status"><span class="mg-status__dot" aria-hidden="true"></span>{{ $p.status }} · {{ $p.location }}</p>
         <h1 id="mg-hero-title" class="mg-hero__title">
-          Hi, I'm {{ $p.name }}.
+          Hi, I'm {{ $p.name }}
           <span class="mg-hero__role">
             <span class="mg-sr">{{ $p.rolesFull }}</span>
             <span aria-hidden="true"><span class="mg-type" data-words='{{ $p.roles | jsonify }}'>{{ index $p.roles 0 }}</span><span class="mg-caret"></span></span>
@@ -67,7 +67,7 @@
                 <p class="mg-quest__when">{{ $q.when }}</p>
               </div>
               <p class="mg-quest__summary">{{ $q.summary }}</p>
-              <p class="mg-quest__meta">{{ $q.meta }}{{ with $q.via }} · {{ . }}{{ end }}</p>
+              {{ with partial "job-facts.html" $q }}<p class="mg-quest__meta">{{ delimit . " · " }}</p>{{ end }}
             </li>
           {{ end }}
         </ol>
