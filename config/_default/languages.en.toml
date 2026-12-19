@@ -16,10 +16,10 @@ title = "Melinn | Game Designer"
   name = "Melinn"
   image = "img/avatar.png"
   headline = "Level, Gameplay & Systems Designer · Montreal, QC"
-  bio = "I design encounters, systems and levels that make players think. Ex-Blackbird Interactive, VFS Game Design graduate, five-time award winner. Open to internships."
+  bio = "I design encounters, systems and levels that make players think. Ex-Blackbird Interactive, VFS Game Design graduate, seven-time award winner. Open to internships."
   links = [
     { email = "mailto:chailomsupitcha@gmail.com" },
     { linkedin = "https://www.linkedin.com/in/melinn/" },
-    { itch-io = "https://florasprig.itch.io/" },
+    { itch-io = "https://mightymelinn.itch.io/" },
     { youtube = "https://www.youtube.com/@MIGHTYMELINN" },
   ]

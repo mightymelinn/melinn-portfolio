@@ -116,39 +116,47 @@
     </ul>
   </section>
 
-  {{/* all games with filters (data/games.yaml, filter names come from each game's tags) */}}
+  {{/* all games with filters (data/games.yaml, filters = each game's skills and engine)
+     featured games show first, the rest open with "show all" (melinn.js part 7) */}}
   <section id="games" class="mg-section" aria-labelledby="mg-games-title">
     <header class="mg-section__head">
       <p class="mg-label">Level select</p>
       <h2 id="mg-games-title">All games</h2>
     </header>
-    <div class="mg-filters" role="group" aria-label="Filter games">
-      {{ $filters := slice
-        (dict "key" "all" "label" "All")
-        (dict "key" "award" "label" "Award winners")
-        (dict "key" "level" "label" "Level design")
-        (dict "key" "systems" "label" "Gameplay & systems")
-        (dict "key" "unreal" "label" "Unreal Engine 5")
-        (dict "key" "unity" "label" "Unity")
-        (dict "key" "jam" "label" "Game jams")
-        (dict "key" "tabletop" "label" "Tabletop") }}
-      {{ range $filters }}
-        <button type="button" class="mg-filter" data-filter="{{ .key }}" aria-pressed="{{ if eq .key "all" }}true{{ else }}false{{ end }}">{{ .label }}</button>
-      {{ end }}
+    {{/* skill buttons + engine menu, they work together. key = a skill in games.yaml, engine = start of the engine name */}}
+    <div class="mg-filters">
+      <div class="mg-filters__skills" role="group" aria-label="Filter games by skill">
+        <button type="button" class="mg-filter" data-filter="all" aria-pressed="true">All</button>
+        {{ range slice
+          (dict "key" "level" "label" "Level design")
+          (dict "key" "systems" "label" "Systems")
+          (dict "key" "encounter" "label" "Encounters")
+          (dict "key" "ui" "label" "UI/UX")
+          (dict "key" "narrative" "label" "Narrative")
+          (dict "key" "production" "label" "Production") }}
+          <button type="button" class="mg-filter" data-filter="{{ .key }}" aria-pressed="false">{{ .label }}</button>
+        {{ end }}
+      </div>
+      <select class="mg-filters__engine" aria-label="Filter games by engine">
+        <option value="all">All engines</option>
+        {{ range slice "Unreal Engine" "Unity" }}<option value="{{ . }}">{{ . }}</option>{{ end }}
+      </select>
     </div>
     <p class="mg-filter-status" role="status" aria-live="polite">Showing all {{ len hugo.Data.games }} games</p>
-    <ul class="mg-games">
+    <ul id="mg-games-list" class="mg-games">
       {{ range $i, $g := hugo.Data.games }}
-        <li class="mg-game mg-card{{ if $g.url }} mg-hover{{ end }} mg-reveal mg-playable" data-tags="{{ delimit $g.tags " " }}" style="--i: {{ mod $i 3 }}">
+        <li class="mg-game mg-card{{ if $g.url }} mg-hover{{ end }}{{ if not $g.featured }} mg-game--extra{{ end }} mg-reveal mg-playable" data-skills="{{ delimit $g.skills " " }}" data-engine="{{ $g.engine }}" style="--i: {{ mod $i 3 }}">
           {{/* no url = plain card without a button */}}
           {{ if $g.url }}<a class="mg-game__link" href="{{ partial "url.html" $g.url }}"{{ if $g.external }} target="_blank" rel="noopener"{{ end }}>{{ else }}<div class="mg-game__link">{{ end }}
             <span class="mg-media">
-              <img class="mg-gif nozoom" src="{{ partial "url.html" $g.img }}" alt="" loading="lazy" decoding="async">
+              {{/* no img = soft placeholder with the game title */}}
+              {{ with $g.img }}<img class="mg-gif nozoom" src="{{ partial "url.html" . }}" alt="" loading="lazy" decoding="async">{{ else }}<span class="mg-media__empty" aria-hidden="true">{{ partial "line-icon.html" "engine" }}</span>{{ end }}
               {{ with $g.award }}<span class="mg-badge">{{ . }}</span>{{ end }}
               {{ with $g.status }}<span class="mg-badge mg-badge--status">{{ . }}</span>{{ end }}
             </span>
             <div class="mg-game__body">
               <span class="mg-game__title">{{ $g.title }}</span>
+              {{ with $g.win }}<span class="mg-game__win">{{ . }}</span>{{ end }}
               {{ partial "home/specs.html" $g }}
               {{ with $g.url }}<span class="mg-game__cta">{{ $g.cta }} <span class="mg-arrow" aria-hidden="true">{{ if $g.external }}{{ $ext }}{{ else }}→{{ end }}</span></span>{{ end }}
             </div>
@@ -156,6 +164,10 @@
         </li>
       {{ end }}
     </ul>
+    {{/* hidden until melinn.js runs, so without js every game just shows */}}
+    <div class="mg-games__more" hidden>
+      <button type="button" class="mg-btn" aria-controls="mg-games-list" aria-expanded="false" data-label-more="Show all {{ len hugo.Data.games }} games" data-label-less="Show fewer games">Show all {{ len hugo.Data.games }} games</button>
+    </div>
   </section>
 
   {{/* contact panel */}}

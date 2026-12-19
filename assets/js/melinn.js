@@ -1,6 +1,6 @@
 /* melinn portfolio effects (the site still works without this file)
    sections: 1 falling petals · 2 scroll bar · 3 search label · 4 typing role
-   5 reveal and count-up · 6 gif play · 7 game filters · 8 konami code · 9 contents highlight
+   5 reveal and count-up · 6 gif play · 7 games: show all and filters · 8 konami code · 9 contents highlight
    moving effects are skipped when the visitor turns on reduce motion */
 (function () {
   "use strict";
@@ -367,39 +367,100 @@
     });
   }
 
-  /* 7. all games filter buttons (data-filter matches a tag in data-tags) */
+  /* 7. all games: featured first, "show all" button, skill and engine filters
+     with no filter, featured games show until "show all" is pressed. with a filter, every match shows */
   const filterButtons = page.querySelectorAll(".mg-filter");
-  const gameCards = page.querySelectorAll(".mg-game");
+  const engineSelect = page.querySelector(".mg-filters__engine");
+  const gameCards = Array.from(page.querySelectorAll(".mg-game"));
   const filterStatus = page.querySelector(".mg-filter-status");
-  filterButtons.forEach(function (button) {
-    button.addEventListener("click", function () {
-      const tag = button.getAttribute("data-filter");
-      filterButtons.forEach(function (b) {
-        b.setAttribute("aria-pressed", String(b === button));
-      });
-      let shown = 0;
-      gameCards.forEach(function (card) {
-        const tags = (card.getAttribute("data-tags") || "").split(" ");
-        const match = tag === "all" || tags.indexOf(tag) > -1;
-        card.hidden = !match;
-        if (match) {
-          shown++;
-          card.classList.add("is-visible");
-        }
-      });
-      if (filterStatus) {
-        filterStatus.textContent =
-          tag === "all"
-            ? "Showing all " + shown + " games"
-            : "Showing " +
-              shown +
-              " of " +
-              gameCards.length +
-              " games: " +
-              button.textContent.trim();
+  const moreBox = page.querySelector(".mg-games__more");
+  const moreButton = moreBox ? moreBox.querySelector("button") : null;
+  const hasExtras = page.querySelector(".mg-game--extra") !== null;
+  const picked = { skill: "all", engine: "all" };
+  let showAll = !hasExtras;
+
+  function matches(card, skill, engine) {
+    const skills = card.getAttribute("data-skills").split(" ");
+    return (
+      (skill === "all" || skills.includes(skill)) &&
+      (engine === "all" || card.getAttribute("data-engine").startsWith(engine))
+    );
+  }
+
+  function hasMatch(skill, engine) {
+    return gameCards.some(function (card) {
+      return matches(card, skill, engine);
+    });
+  }
+
+  // mark the picked skill, and switch off choices that would show no games
+  function updateFilters() {
+    filterButtons.forEach(function (button) {
+      const skill = button.getAttribute("data-filter");
+      button.setAttribute("aria-pressed", String(picked.skill === skill));
+      button.disabled = !hasMatch(skill, picked.engine);
+    });
+    Array.from(engineSelect.options).forEach(function (option) {
+      option.disabled = !hasMatch(picked.skill, option.value);
+    });
+  }
+
+  function showGames() {
+    const filtering = picked.skill !== "all" || picked.engine !== "all";
+    let shown = 0;
+    gameCards.forEach(function (card) {
+      const match = filtering
+        ? matches(card, picked.skill, picked.engine)
+        : showAll || !card.classList.contains("mg-game--extra");
+      card.hidden = !match;
+      if (match) {
+        shown++;
+        card.classList.add("is-visible");
       }
     });
+    updateFilters();
+    // the button only makes sense without a filter
+    if (moreBox) moreBox.hidden = !hasExtras || filtering;
+    if (moreButton) {
+      moreButton.setAttribute("aria-expanded", String(showAll));
+      moreButton.textContent = moreButton.getAttribute(showAll ? "data-label-less" : "data-label-more");
+    }
+    if (filterStatus) {
+      const labels = [];
+      if (picked.skill !== "all")
+        labels.push(page.querySelector('.mg-filter[aria-pressed="true"]').textContent.trim());
+      if (picked.engine !== "all") labels.push(picked.engine);
+      filterStatus.textContent =
+        !filtering && shown === gameCards.length
+          ? "Showing all " + shown + " games"
+          : "Showing " + shown + " of " + gameCards.length + " games: " + (labels.join(" + ") || "my picks");
+    }
+  }
+
+  filterButtons.forEach(function (button) {
+    button.addEventListener("click", function () {
+      picked.skill = button.getAttribute("data-filter");
+      showGames();
+    });
   });
+  if (engineSelect) {
+    engineSelect.value = "all"; // some browsers keep the old choice after a refresh
+    engineSelect.addEventListener("change", function () {
+      picked.engine = engineSelect.value;
+      showGames();
+    });
+  }
+
+  if (moreButton) {
+    moreButton.addEventListener("click", function () {
+      showAll = !showAll;
+      showGames();
+      // after closing, bring the grid back into view
+      if (!showAll) page.querySelector("#games").scrollIntoView({ behavior: "smooth", block: "start" });
+    });
+  }
+
+  if (gameCards.length) showGames();
 
   /* 8. konami code secret: up up down down left right left right b a */
   const toast = document.querySelector(".mg-toast");

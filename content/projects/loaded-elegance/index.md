@@ -1,18 +1,18 @@
 ---
 title: "Loaded Elegance"
-award: "Best Board Game Project · VFS 2024"
-pitch: "An 18th-century strategy game where players are haunted by their great-grandfather's ghost. The twist: players never move their own pieces. NPC ghosts move across the board instead."
-summary: "Best Board Game Project, Vancouver Film School 2024. An 18th-century social deduction game where players never move their own pieces. Ghosts move instead."
+award: "Excellence in Board Games Award · VFS 2024"
+pitch: "An 18th-century social deduction game where players are haunted by their great-grandfather's ghost. The twist: players never move their own pieces. NPC ghosts move across the board instead."
+summary: "Excellence in Board Games Award, Vancouver Film School 2024. An 18th-century social deduction game where players never move their own pieces. Ghosts move instead."
 weight: 40
 tags: ["Systems Design", "Board Game", "Balancing", "Award Winner"]
 facts:
   - { k: "Role", v: "Board Game Designer, Rulebook Writer" }
-  - { k: "Genre", v: "Social Deduction / Resource Management" }
+  - { k: "Genre", v: "Social Deduction" }
   - { k: "Engine", v: "Tabletop" }
   - { k: "Team", v: "Banana Donut Trolls (3 people)" }
   - { k: "Duration", v: "1 month" }
 highlights:
-  - "**Won Excellence in Board Games** (Best Board Game Project) at Vancouver Film School 2024"
+  - "**Won the Excellence in Board Games Award** at Vancouver Film School 2024"
   - "**Players never move their own pieces.** Ghosts move them, which is the core twist"
   - "**Balanced every character and wrote the rulebook**, so players can learn without a designer present"
 ---
@@ -68,7 +68,7 @@ Playtests created so many chaotic moments that classmates started sharing inside
 {{< split src="rulebook-plan.png" alt="Rulebook plan" caption="Planning the rulebook's structure" >}}
 {{< steps >}}
 - **Research:** I studied rulebooks from other complex board games to see how they explain mechanics clearly.
-- **Iteration:** I watched where playtesters got confused, then reorganised the rulebook to teach the basics first and advanced rules later.
+- **Iteration:** I watched where playtesters got confused, then reorganized the rulebook to teach the basics first and advanced rules later.
 - **Using the components:** I put key information on the board and cards. I also tried an "ultimate cheat sheet", but cut it after testing showed it didn't help.
 {{< /steps >}}
 {{< /split >}}
@@ -80,7 +80,7 @@ Playtests created so many chaotic moments that classmates started sharing inside
 - I ran play sessions at a youth resource centre with people outside game development. Their positive reactions confirmed the game was fun.
 {{< /card >}}
 {{< card title="Challenges" tone="hard" >}}
-- The game was made in Term 1 at VFS, the heaviest term. I worked a lot of overtime and need to prioritise better.
+- The game was made in Term 1 at VFS, the heaviest term. I worked a lot of overtime and need to prioritize better.
 {{< /card >}}
 {{< card title="Takeaways" tone="learn" >}}
 - In board games the designer isn't at the table, so the rulebook has to explain the game alone.

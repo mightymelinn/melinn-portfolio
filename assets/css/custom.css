@@ -14,7 +14,6 @@
   --mg-text: #17191a;
   --mg-muted: #50575a;
   --mg-primary: #b4182f;
-  --mg-primary-hover: #941326;
   --mg-primary-fill: #b4182f;
   --mg-primary-fill-hover: #941326;
   --mg-accent: #1e6b48;
@@ -24,6 +23,7 @@
   --mg-tint-green: #edf5ef;
   --mg-badge-gold: #f0c75e;
   --mg-silver: #8a93a0;
+  --mg-bronze: #a0643c;
   --mg-radius: 12px;
   --mg-radius-sm: 8px;
   --mg-ease: cubic-bezier(0.2, 0.7, 0.2, 1);
@@ -54,7 +54,6 @@ html.dark {
   --mg-text: #eceeed;
   --mg-muted: #a9b1ae;
   --mg-primary: #f0677b;
-  --mg-primary-hover: #f596a5;
   --mg-primary-fill: #c41e37;
   --mg-primary-fill-hover: #a5162d;
   --mg-accent: #57c795;
@@ -311,6 +310,7 @@ header nav a {
 }
 .mg-page a:focus-visible,
 .mg-page button:focus-visible,
+.mg-page select:focus-visible,
 .mg-page summary:focus-visible {
   outline: 3px solid var(--mg-gold);
   outline-offset: 3px;
@@ -826,6 +826,9 @@ header nav a {
 .mg-trophy--silver {
   --tier: var(--mg-silver);
 }
+.mg-trophy--bronze {
+  --tier: var(--mg-bronze);
+}
 .mg-trophy--special {
   --tier: var(--mg-accent);
 }
@@ -864,6 +867,18 @@ header nav a {
   height: 100%;
   object-fit: cover;
   margin: 0;
+}
+/* game card with no picture yet */
+.mg-media__empty {
+  display: grid;
+  place-items: center;
+  height: 100%;
+  color: var(--mg-muted);
+  opacity: 0.6;
+}
+.mg-media__empty .mg-icon {
+  width: 2.5rem;
+  height: 2.5rem;
 }
 /* award-winning games */
 .mg-winners {
@@ -915,11 +930,6 @@ header nav a {
   margin: 0.4rem 0 0.75rem;
   font-size: 0.95rem;
   line-height: 1.55;
-  display: -webkit-box;
-  -webkit-box-orient: vertical;
-  -webkit-line-clamp: 2;
-  line-clamp: 2;
-  overflow: hidden;
 }
 /* game facts (role + chips) */
 .mg-specs {
@@ -993,37 +1003,75 @@ header nav a {
 .mg-filters {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.5rem;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
   margin-bottom: 0.75rem;
 }
+.mg-filters__skills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem;
+}
+/* plain text until picked, so the row stays calm */
 .mg-filter {
   min-height: 40px;
-  padding: 0.4rem 0.95rem;
+  padding: 0.4rem 0.85rem;
   border-radius: 999px;
   cursor: pointer;
-  border: 1.5px solid var(--mg-border-strong);
-  background: var(--mg-surface);
+  border: 1.5px solid transparent;
+  background: transparent;
   color: var(--mg-text);
   font-weight: 700;
-  font-size: 0.88rem;
+  font-size: 0.92rem;
 }
 .mg-filter[aria-pressed="true"] {
   background: var(--mg-primary-fill);
   border-color: var(--mg-primary-fill);
   color: #fff;
 }
+.mg-filter:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+.mg-filters__engine {
+  min-height: 40px;
+  padding: 0.4rem 2.1rem 0.4rem 0.95rem;
+  appearance: none;
+  border-radius: 999px;
+  cursor: pointer;
+  border: 1.5px solid var(--mg-border-strong);
+  /* small arrow, grey works in light and dark */
+  background: var(--mg-surface)
+    url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 12 8%27 fill=%27none%27 stroke=%27%23888%27 stroke-width=%272%27 stroke-linecap=%27round%27%3E%3Cpath d=%27M1.5 1.5 6 6l4.5-4.5%27/%3E%3C/svg%3E")
+    no-repeat right 0.9rem center / 0.7rem;
+  color: var(--mg-text);
+  font-weight: 700;
+  font-size: 0.88rem;
+}
 .mg-filter-status {
   font-size: 0.9rem;
   color: var(--mg-muted);
   margin: 0 0 1rem;
 }
+/* 1, 2 or 4 columns, so the 4 picks always fill their rows */
 .mg-games {
   display: grid;
   gap: 1.1rem;
-  grid-template-columns: repeat(auto-fill, minmax(min(100%, 270px), 1fr));
+  grid-template-columns: minmax(0, 1fr);
   list-style: none;
   padding: 0;
   margin: 0;
+}
+@media (min-width: 40em) {
+  .mg-games {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (min-width: 68em) {
+  .mg-games {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
 }
 .mg-game {
   overflow: hidden;
@@ -1051,8 +1099,24 @@ header nav a {
   font-size: 1.1rem;
   line-height: 1.25;
 }
+/* one line about what I did on this game */
+.mg-game__win {
+  margin-bottom: 0.6rem;
+  font-size: 0.92rem;
+  line-height: 1.45;
+  color: var(--mg-text);
+}
 .mg-game .mg-specs {
   margin-bottom: 0.2rem;
+}
+/* show all games button under the grid */
+.mg-games__more {
+  display: flex;
+  justify-content: center;
+  margin-top: 1.5rem;
+}
+.mg-games__more[hidden] {
+  display: none;
 }
 .mg-game__cta {
   margin-top: auto;
@@ -1768,12 +1832,9 @@ header nav a {
     grid-template-columns: repeat(var(--cols, 2), minmax(0, 1fr));
   }
 }
-.mg-cols > figure,
-.mg-cols figure {
-  margin: 0;
-}
 .mg-cols figure {
   height: 100%;
+  margin: 0;
 }
 .mg-prose .mg-cols figure img {
   width: 100%;
@@ -1927,7 +1988,12 @@ header nav a {
   list-style: none;
   padding: 0;
   margin: 0;
-  grid-template-columns: repeat(auto-fill, minmax(min(100%, 330px), 1fr));
+}
+/* 2 columns, so no card sits alone */
+@media (min-width: 48em) {
+  .mg-bdlist {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
 }
 .mg-bdlist .mg-card {
   overflow: hidden;
@@ -2148,6 +2214,11 @@ header nav a {
   width: 170px;
   height: 170px;
   z-index: 2;
+}
+/* homepage: tilt the sprig so it grows along the top edge, away from the character sheet text */
+.mg-hero::before {
+  rotate: 22deg;
+  transform-origin: top right;
 }
 .mg-contact::before {
   bottom: 4px;

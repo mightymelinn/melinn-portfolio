@@ -5,7 +5,7 @@ status: "Open to internships"
 location: "Montreal, QC"
 roles: ["Level Designer", "Gameplay Designer", "Systems Designer"]
 rolesFull: "Level, Gameplay & Systems Designer"
-pitch: "I design encounters, systems and levels that make players think. 25+ games made, 5 awards won, and studio experience at Blackbird Interactive."
+pitch: "I design encounters, systems and levels that make players think. 20+ games made, 7 awards won, and studio experience at Blackbird Interactive."
 # character sheet
 sheetTitle: "Character sheet"
 class: "Level · Gameplay · Systems Designer"
@@ -14,11 +14,11 @@ training: "Concordia (BFA) · VFS Game Design"
 loadout: ["Unreal Engine 5", "Unity", "Blueprints", "C#", "ProBuilder", "Miro", "Jira", "Perforce"]
 # numbers under the character sheet
 stats:
-  - { value: 25, suffix: "+", label: "Games made" }
-  - { value: 5, suffix: "", label: "Awards" }
+  - { value: 20, suffix: "+", label: "Games made" }
+  - { value: 7, suffix: "", label: "Awards" }
   - { value: 2, suffix: "", label: "On Steam" }
 # contact links
 email: "chailomsupitcha@gmail.com"
 linkedin: "https://www.linkedin.com/in/melinn/"
-itch: "https://florasprig.itch.io/"
+itch: "https://mightymelinn.itch.io/"
 youtube: "https://www.youtube.com/@MIGHTYMELINN"

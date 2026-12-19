@@ -8,13 +8,13 @@
   <span class="mg-trophy__body">
     <span class="mg-trophy__title">{{ $a.title }}</span>
     {{- if .home }}
-    <span class="mg-trophy__event">{{ $a.event }} {{ $a.year }}</span>
-    {{- with $a.project }}<span class="mg-trophy__project">{{ . }} <span class="mg-arrow" aria-hidden="true">→</span></span>{{ end }}
+    <span class="mg-trophy__event">{{ $a.event }}{{ with $a.year }} {{ . }}{{ end }}</span>
+    {{- with $a.project }}<span class="mg-trophy__project">{{ . }} <span class="mg-arrow" aria-hidden="true">{{ if $a.external }}{{ $ext }}{{ else }}→{{ end }}</span></span>{{ end }}
     {{- if and $a.external (not $a.project) }}<span class="mg-trophy__project">View project <span class="mg-arrow" aria-hidden="true">{{ $ext }}</span></span>{{ end }}
     {{- if not $a.url }}{{ with $a.detail }}<span class="mg-trophy__event">{{ . }}</span>{{ end }}{{ end }}
     {{- else }}
-    <span class="mg-trophy__event">{{ $a.event }} {{ $a.year }}{{ with $a.detail }} · {{ . }}{{ end }}</span>
-    {{- with $a.project }}<span class="mg-trophy__project">{{ . }} <span class="mg-arrow" aria-hidden="true">→</span></span>{{ end }}
+    <span class="mg-trophy__event">{{ $a.event }}{{ with $a.year }} {{ . }}{{ end }}{{ with $a.detail }} · {{ . }}{{ end }}</span>
+    {{- with $a.project }}<span class="mg-trophy__project">{{ . }} <span class="mg-arrow" aria-hidden="true">{{ if $a.external }}{{ $ext }}{{ else }}→{{ end }}</span></span>{{ end }}
     {{- end }}
   </span>
 {{ if $a.url }}</a>{{ else }}</div>{{ end }}

@@ -4,10 +4,10 @@ title: "The knight behind the games"
 lead: "I'm Melinn, a level, gameplay and systems designer in Montreal. I design games that create connection, and I help other designers grow."
 # quick facts under the intro
 facts:
-  - { k: "25+", v: "games made" }
-  - { k: "5", v: "awards" }
+  - { k: "20+", v: "games made" }
+  - { k: "7", v: "awards" }
   - { k: "Since 17", v: "making games" }
-  - { k: "1.92K", v: "YouTube followers" }
+  - { k: "1.92K", v: "YouTube subscribers" }
 
 # origin story timeline
 path:
@@ -25,7 +25,7 @@ code:
 # skill tree
 skills:
   - { title: "Design", items: ["Gameplay design", "Level design", "Game mechanics", "Game systems", "Balancing & tuning", "World building"] }
-  - { title: "Tools", items: ["Unreal Engine 5", "Unity", "C# (basic) & visual scripting", "ProBuilder", "Miro · Jira · Perforce", "Adobe Creative Suite"] }
+  - { title: "Tools", items: ["Unreal Engine 5", "Unity", "C# & visual scripting", "ProBuilder", "Miro · Jira · Perforce", "Adobe Creative Suite"] }
   - { title: "Party skills", items: ["Cross-disciplinary collaboration", "Game design documents", "Leadership", "Creative problem-solving", "Picking up new tools fast", "Clear communication"] }
 
 # side quests (community), newest first. same card as jobs on the experience page
@@ -65,16 +65,16 @@ sideQuests:
     about: "A support network for games professionals: career development, jobs and networking"
     points:
       - "Reviewed 25+ portfolios and LinkedIn profiles to help members stand out"
-      - "Gave personalised feedback to improve each member's professional presence"
+      - "Gave personalized feedback to improve each member's professional presence"
       - "Helped improve members' job prospects through targeted profile changes"
 
   - role: "Marketing Team"
     org: "Quiver Games"
-    url: "https://www.quivergamesvancouver.com/"
+    url: "https://quivergames.org/"
     when: "Jan 2025 – Apr 2026"
     about: "Vancouver non-profit helping new talent and studios enter the North American games industry"
     points:
-      - "Created LinkedIn content to grow the organisation's online engagement"
+      - "Created LinkedIn content to grow the organization's online engagement"
       - "Designed web page layouts to improve the website's user experience"
       - "Supported attendees on site at in-person events"
       - "Started community activities on Discord, testing different formats and ideas"

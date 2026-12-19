@@ -4,10 +4,10 @@ pitch: "A solo stealth-horror level for Level Design Jam 10. Three orthogonal en
 summary: "A solo stealth-horror level built for Level Design Jam 10. Three orthogonal enemy types, made from a single Geisha theme, combine into emergent encounters."
 weight: 10
 tags: ["Level Design", "Encounter Design", "Horror", "Unreal Engine 5"]
-play: { label: "Play on itch.io", url: "https://florasprig.itch.io/glass-smile-level-design-jam-10" }
+play: { label: "Play on itch.io", url: "https://mightymelinn.itch.io/glass-smile-level-design-jam-10" }
 facts:
-  - { k: "Role", v: "Level Designer (solo: design and all programming)" }
-  - { k: "Genre", v: "Stealth / Psychological Horror" }
+  - { k: "Role", v: "Level Designer & Programmer" }
+  - { k: "Genre", v: "Stealth Horror" }
   - { k: "Engine", v: "Unreal Engine 5" }
   - { k: "Team", v: "Solo" }
   - { k: "Duration", v: "1 month" }

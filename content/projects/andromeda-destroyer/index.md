@@ -5,10 +5,10 @@ pitch: "A pinball-inspired arcade game where you steer the ball. Bounce off sate
 summary: "Best Overall Game, Quiver Games Incubator Game Jam 2024. A pinball-inspired arcade game in which you steer the ball."
 weight: 30
 tags: ["Level Design", "Gameplay Design", "Award Winner", "Unity"]
-play: { label: "Play on itch.io", url: "https://florasprig.itch.io/andromeda-destroyer-quivergame-team3" }
+play: { label: "Play on itch.io", url: "https://mightymelinn.itch.io/andromeda-destroyer-quivergame-team3" }
 facts:
   - { k: "Role", v: "Gameplay, Level, UI & Sound Designer, Publisher" }
-  - { k: "Genre", v: "Arcade / Pinball / 2D" }
+  - { k: "Genre", v: "Arcade Pinball" }
   - { k: "Engine", v: "Unity · ProBuilder · Miro" }
   - { k: "Team", v: "Team 3 (8 people)" }
   - { k: "Duration", v: "Under 24 hours" }
@@ -27,7 +27,7 @@ highlights:
 - Refined the controls so the ship handles smoothly
 - Made the in-game audio to strengthen feedback
 - Designed every UI screen to be clear and accessible
-- Built and optimised the itch.io page
+- Built and optimized the itch.io page
 {{< /check >}}
 {{< /split >}}
 
@@ -74,7 +74,7 @@ highlights:
 {{< /card >}}
 {{< card title="Challenges" tone="hard" >}}
 - My laptop, mouse and headphones all broke on the same day during the jam.
-- The tight deadline left some bugs and optimisation unfinished.
+- The tight deadline left some bugs and optimization unfinished.
 {{< /card >}}
 {{< card title="Takeaways" tone="learn" >}}
 - Playtesting still matters most, even in a 24-hour jam.

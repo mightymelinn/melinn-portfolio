@@ -5,8 +5,8 @@
   pitch: "Pinball where you steer the ball: bounce off satellites to charge up, then crash into planets to score."
   img: "/projects/andromeda-destroyer/feature.gif"
   url: "/projects/andromeda-destroyer/"
-  play: { label: "Play on itch.io", url: "https://florasprig.itch.io/andromeda-destroyer-quivergame-team3" }
-  genre: "Arcade / Pinball"
+  play: { label: "Play on itch.io", url: "https://mightymelinn.itch.io/andromeda-destroyer-quivergame-team3" }
+  genre: "Arcade Pinball"
   role: "Level & Gameplay Designer"
   engine: "Unity"
   team: "8 people"
@@ -18,14 +18,14 @@
   img: "/projects/slice-suffer-serve/feature.gif"
   url: "/projects/slice-suffer-serve/"
   play: { label: "Available on Steam", url: "https://store.steampowered.com/app/3303910/Slice_Suffer_Serve/" }
-  genre: "Point & Click / Comedy-Horror"
+  genre: "Cooking Game"
   role: "Gameplay & UI Designer"
   engine: "Unity"
-  team: "5 people, remote"
+  team: "5 people"
   time: "7 days"
   contribution: "Designed the core loop and documented it in Miro for a team spread across time zones"
 - title: "Loaded Elegance"
-  award: "Best Board Game Project · VFS 2024"
+  award: "Excellence in Board Games Award · VFS 2024"
   pitch: "An 18th-century social deduction game where you never move your own pieces. Ghosts do."
   img: "/projects/loaded-elegance/feature.jpg"
   url: "/projects/loaded-elegance/"

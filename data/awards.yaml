@@ -1,7 +1,9 @@
 # trophy hall, newest first
-# tier: gold, silver or special (sets shield colour and icon)
-- { tier: "gold", title: "Sponsor API Prize", detail: "Human Computer Lab", event: "Hack The North", year: 2026, url: "https://devpost.com/software/you-light-i-lift", external: true }
+# tier: gold, silver, bronze or special (sets shield colour and icon). year is optional
+- { tier: "gold", title: "Jam Winner", detail: "Picked for the Ubisoft Game Lab Competition 2027", event: "Concordia Game Jam", year: 2026, url: "https://mightymelinn.itch.io/perfectly-wrong", external: true, project: "Perfectly Wrong" }
+- { tier: "gold", title: "Sponsor API Prize", detail: "Human Computer Lab", event: "Hack the North", year: 2026, url: "https://devpost.com/software/you-light-i-lift", external: true }
 - { tier: "gold", title: "Best Overall Game", event: "Quiver Games Incubator Game Jam", year: 2024, url: "/projects/andromeda-destroyer/", project: "Andromeda Destroyer" }
 - { tier: "silver", title: "2nd Place", event: "Thailand Horror Jam", year: 2024, url: "/projects/slice-suffer-serve/", project: "Slice, Suffer, Serve!" }
-- { tier: "gold", title: "Best Board Game Project", event: "Vancouver Film School", year: 2024, url: "/projects/loaded-elegance/", project: "Loaded Elegance" }
+- { tier: "gold", title: "Excellence in Board Games Award", event: "Vancouver Film School", year: 2024, url: "/projects/loaded-elegance/", project: "Loaded Elegance" }
 - { tier: "special", title: "Scholarship Winner", detail: "Selected by Blackbird Interactive", event: "Women in Game Design", year: 2024 }
+- { tier: "bronze", title: "2nd Runner-Up", event: "Young Game Dev Camp", year: 2019, url: "https://mightymelinn.itch.io/remember-me", external: true, project: "Remember me?" }

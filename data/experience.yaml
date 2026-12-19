@@ -14,9 +14,9 @@
 - role: "Playtester"
   org: "Battlefield 6"
   when: "Oct 2025"
-  summary: "Analysed core mechanics, level design and difficulty balance; feedback reports informed fixes and design changes."
+  summary: "Analyzed core mechanics, level design and difficulty balance; feedback reports informed fixes and design changes."
   points:
-    - "Analysed core mechanics, level design and difficulty balance"
+    - "Analyzed core mechanics, level design and difficulty balance"
     - "Wrote detailed feedback reports that informed bug fixes and design changes"
   project: "Multiplayer shooter"
   team: "~40 people"

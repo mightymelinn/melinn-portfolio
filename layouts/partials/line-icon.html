@@ -1,6 +1,6 @@
 {{/* line icons used across the site
    use: {{ partial "line-icon.html" "medal" }}
-   award tiers work too: gold = trophy, silver = medal, special = star
+   award tiers work too: gold = trophy, silver and bronze = medal, special = star
    to add an icon, add a name and its svg path below (24 x 24 grid) */}}
 {{- $icons := dict
   "role" `<path d="M12 3l7 2.6v5.6c0 4.6-3 8-7 9.8-4-1.8-7-5.2-7-9.8V5.6z"/>`
@@ -17,7 +17,7 @@
   "sprout" `<path d="M12 20.5V11"/><path d="M12 11c0-4 2.8-6.5 7-6.5 0 4-2.8 6.5-7 6.5z"/><path d="M12 14c0-3.2-2.4-5.3-6.5-5.3 0 3.2 2.4 5.3 6.5 5.3z"/>`
   "sword" `<path d="M20.5 3.5h-4.5L7.5 12l4.5 4.5 8.5-8.5z"/><path d="M5.5 11.5l7 7M7.5 16.5 4 20"/>`
   "mountain" `<path d="M2.5 19.5 9.5 7.5l4.2 7 2.3-3.5 5.5 8.5z"/><path d="M7.6 10.8l1.9 1.4 1.6-1.6"/>` -}}
-{{- $tiers := dict "gold" "trophy" "silver" "medal" "special" "star" -}}
+{{- $tiers := dict "gold" "trophy" "silver" "medal" "bronze" "medal" "special" "star" -}}
 {{- $name := lower . -}}
 {{- $name = index $tiers $name | default $name -}}
 {{- with index $icons $name -}}

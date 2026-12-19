@@ -8,7 +8,7 @@ tags: ["Gameplay Design", "UI Design", "Award Winner", "Unity", "Shipped on Stea
 play: { label: "Available on Steam", url: "https://store.steampowered.com/app/3303910/Slice_Suffer_Serve/" }
 facts:
   - { k: "Role", v: "Gameplay Designer, UI Designer, Publisher" }
-  - { k: "Genre", v: "Point & Click / Comedy-Horror / Free-to-play" }
+  - { k: "Genre", v: "Cooking Game" }
   - { k: "Engine", v: "Unity · Miro" }
   - { k: "Team", v: "Jihoi (5 people, remote)" }
   - { k: "Duration", v: "7 days" }
@@ -25,13 +25,13 @@ highlights:
 - Worked with the programmer so that player feedback was clear, quick and satisfying
 - Gave the artist direction to build a world that mixes horror and humour
 - Ran meetings and kept change logs so the team stayed aligned across time zones
-- Built and optimised the itch.io and Steam pages
+- Built and optimized the itch.io and Steam pages
 - Balanced the mechanics continuously based on playtest feedback
 {{< /check >}}
 
 ## 1. Core mechanics
 
-{{< psr problem="A comedy-horror game needs tension and urgency without overwhelming the player." solution="We prototyped several mechanics in the engine and tested them a lot, until the game felt urgent and still funny." result="Jammers and organisers praised the game's originality." >}}
+{{< psr problem="A comedy-horror game needs tension and urgency without overwhelming the player." solution="We prototyped several mechanics in the engine and tested them a lot, until the game felt urgent and still funny." result="Jammers and organizers praised the game's originality." >}}
 
 {{< steps >}}
 - **Workflow:** I set up a flexible schedule around everyone's time zones and ran regular meetings. I also ran a team vote so we picked ideas everyone liked and the programmers could build.
@@ -75,7 +75,7 @@ What jammers said:
 
 {{< cols n="3" >}}
 {{< card title="What went well" tone="good" >}}
-- The game feels responsive and satisfying ("juicy"), and the jam organisers praised it.
+- The game feels responsive and satisfying ("juicy"), and the jam organizers praised it.
 - Our team worked well together across time zones.
 - We enjoyed playing it so much that we added a leaderboard to give players a reason to replay.
 {{< /card >}}
